@@ -33,12 +33,14 @@ export default function Navbar() {
         scrolled || open ? "shadow-lg shadow-black/20" : ""
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center shrink-0" data-testid="logo-link" aria-label="SL Launchers home">
           <img
             src="/sl-logo-t.png"
             alt="SL Launchers — Software Solutions"
-            className="h-11 sm:h-14 w-auto"
+            className="w-[180px] sm:w-[220px] h-auto"
+            width="1974"
+            height="655"
           />
         </Link>
 
@@ -62,7 +64,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <a
             href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
-            className="text-sm text-blue-100/80 hover:text-white transition-colors duration-200 flex items-center gap-2"
+            className="hidden lg:flex text-sm text-blue-100/80 hover:text-white transition-colors duration-200 items-center gap-2 whitespace-nowrap"
             data-testid="nav-phone-link"
           >
             <Phone className="w-4 h-4" /> {CONTACT.phone}

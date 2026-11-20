@@ -11,7 +11,9 @@ export default function Footer() {
             <img
               src="/sl-logo-t.png"
               alt="SL Launchers — Software Solutions"
-              className="h-14 w-auto"
+              className="w-[220px] h-auto"
+              width="1974"
+              height="655"
             />
           </Link>
           <p className="text-sm text-blue-100/70 mt-5 leading-relaxed">
