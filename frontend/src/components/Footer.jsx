@@ -7,11 +7,11 @@ export default function Footer() {
     <footer className="bg-[#0B1739] text-white" data-testid="footer">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <Link to="/" className="flex items-center" data-testid="footer-logo" aria-label="SL Launchers home">
+          <Link to="/" className="inline-flex items-center rounded-md bg-white/95 px-2.5 py-1.5" data-testid="footer-logo" aria-label="SL Launchers home">
             <img
               src="/sl-logo-t.png"
               alt="SL Launchers — Software Solutions"
-              className="w-[220px] h-auto"
+              className="block w-[200px] h-auto"
               width="1974"
               height="655"
             />

@@ -33,12 +33,12 @@ export default function Navbar() {
         scrolled || open ? "shadow-lg shadow-black/20" : ""
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center shrink-0" data-testid="logo-link" aria-label="SL Launchers home">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-20 sm:h-22 flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center shrink-0 rounded-md bg-white/95 px-2.5 py-1.5" data-testid="logo-link" aria-label="SL Launchers home">
           <img
             src="/sl-logo-t.png"
             alt="SL Launchers — Software Solutions"
-            className="w-[180px] sm:w-[220px] h-auto"
+            className="block w-[180px] sm:w-[200px] h-auto"
             width="1974"
             height="655"
           />
