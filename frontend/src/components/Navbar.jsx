@@ -34,24 +34,20 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-20 sm:h-22 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center shrink-0 rounded-md bg-white/95 px-2.5 py-1.5" data-testid="logo-link" aria-label="SL Launchers home">
-          <img
-            src="/sl-logo-t.png"
-            alt="SL Launchers — Software Solutions"
-            className="block w-[180px] sm:w-[200px] h-auto"
-            width="1974"
-            height="655"
-          />
+        <Link to="/" className="flex items-baseline shrink-0" data-testid="logo-link" aria-label="SL Launchers home">
+          <span className="font-heading font-extrabold tracking-tight text-xl sm:text-2xl leading-none">
+            <span className="text-white">SL</span> <span className="text-cyan-400">Launchers</span>
+          </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1" data-testid="nav-links" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-0 lg:gap-1" data-testid="nav-links" aria-label="Main navigation">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               data-testid={`nav-${l.label.toLowerCase()}`}
               className={({ isActive }) =>
-                `px-4 py-2.5 rounded-md text-sm font-medium transition-colors duration-200 ${
+                `px-3 lg:px-4 py-2.5 rounded-md text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
                   isActive ? "text-white bg-white/10" : "text-blue-100/80 hover:text-white"
                 }`
               }
@@ -61,7 +57,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-2 lg:gap-4">
           <a
             href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
             className="hidden lg:flex text-sm text-blue-100/80 hover:text-white transition-colors duration-200 items-center gap-2 whitespace-nowrap"
