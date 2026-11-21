@@ -63,9 +63,12 @@ const BLOG_NOSCRIPT = `
 
 const BOOK_NOSCRIPT = `
           <h1>Book a Free Strategy Call</h1>
-          <p>Pick a time that works for you. Book a free 30-minute strategy call with the SL Launchers team through our online calendar — a Google Meet link is included with every booking.</p>
-          <p>On the call we'll discuss your project goals, the right technical approach, realistic timelines and a fixed quote. There's no obligation — the first conversation is about understanding your business, not selling you something you don't need.</p>
-          <p>Prefer to write? Email info@sllaunchers.com or message us on WhatsApp at +61 468 187 586. Serving clients worldwide.</p>`;
+          <p>Pick a time that works for you. Book a free 30-minute strategy call with the SL Launchers team through our online calendar — a Google Meet link is included with every booking, so there's nothing to install and nothing to prepare.</p>
+          <p>On the call we'll discuss your project goals, the right technical approach, realistic timelines and a fixed quote. There's no obligation — the first conversation is about understanding your business, not selling you something you don't need. If your project isn't a good fit for us, we'll tell you honestly and point you in the right direction.</p>
+          <h2>What to expect</h2>
+          <p>Come as you are — whether you have a detailed brief or just an idea. We typically cover: what you're trying to achieve and for whom; which of our services (web development, AI and automation, blockchain, SEO, paid advertising or social media) fit your goals; a realistic timeline and budget range; and clear next steps if you'd like to proceed.</p>
+          <p>After the call you'll receive a short written summary and, where appropriate, a fixed-price proposal with scope and milestones agreed before any work begins.</p>
+          <p>Prefer to write instead? Email info@sllaunchers.com or message us on WhatsApp at +61 468 187 586. SL Launchers serves clients worldwide across SaaS, e-commerce, healthcare, real estate, fintech, professional services and hospitality.</p>`;
 
 const ROUTES = [
   {
