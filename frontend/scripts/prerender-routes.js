@@ -117,8 +117,10 @@ function applyMeta(html, { path: routePath, title, description, noscript }) {
     /<meta name="description" content="[^"]*" \/>/,
     `<meta name="description" content="${esc(description)}" />`
   );
-  // canonical — add after robots meta if absent
-  if (!out.includes('rel="canonical"')) {
+  // canonical — replace if present, otherwise add after robots meta
+  if (out.includes('rel="canonical"')) {
+    out = out.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
+  } else {
     out = out.replace(
       /<meta name="robots" content="[^"]*" \/>/,
       (m) => `${m}\n        <link rel="canonical" href="${url}" />`
