@@ -34,7 +34,13 @@ const CONTACT_NOSCRIPT = `
           <p>Every inquiry is read by a member of our team — not routed through a call centre. If your project isn't a good fit for us, we'll tell you honestly and point you in the right direction.</p>
           <h2>How to reach us</h2>
           <p>Email: info@sllaunchers.com · Phone and WhatsApp: +61 468 187 586 · Serving clients worldwide.</p>
-          <p>You can also book a free 30-minute strategy call through our online calendar, or send a project inquiry through the contact form on this page.</p>`;
+          <p>You can also book a free 30-minute strategy call through our online calendar, or send a project inquiry through the contact form on this page.</p>
+          <h2>What to include in your inquiry</h2>
+          <p>The more context you share, the faster and more accurately we can respond. Helpful details include: what your business does and who your customers are; what you want to build or improve; any existing website, app or systems we should know about; your ideal timeline; and a rough budget range. If you're not sure about the technical details, that's completely fine — describe the outcome you want and we'll translate it into a plan.</p>
+          <h2>What happens after you submit</h2>
+          <p>Within one business day you'll hear back from us personally. Where it makes sense, we'll suggest a short discovery call to understand your goals in depth. After that, you'll receive a written summary of the recommended approach, a realistic timeline and a fixed-price proposal with scope and milestones agreed before any work begins. There's no obligation at any point.</p>
+          <h2>Who we work with</h2>
+          <p>We work with startups and founders building their first product, small and medium businesses modernising their digital presence, and larger companies that need an accountable engineering partner. Our clients span SaaS, e-commerce, healthcare, real estate, fintech, professional services and hospitality — across the USA and worldwide.</p>`;
 
 const PRIVACY_NOSCRIPT = `
           <h1>Privacy Policy</h1>
@@ -48,7 +54,15 @@ const PRIVACY_NOSCRIPT = `
           <h2>Your choices</h2>
           <p>You can ask us at any time to see, correct or delete the information we hold about you. Contact us and we will respond promptly.</p>
           <h2>Contact</h2>
-          <p>Questions about this policy or your data? Email us at info@sllaunchers.com.</p>`;
+          <p>Questions about this policy or your data? Email us at info@sllaunchers.com.</p>
+          <h2>How long we keep information</h2>
+          <p>We keep inquiry details only for as long as they're needed to handle your request and any follow-up work. If we don't end up working together, you can ask us to delete your details at any time and we'll do so promptly. Project-related records are retained only as long as necessary for legal, accounting and contractual purposes.</p>
+          <h2>Security</h2>
+          <p>Access to the information you send us is limited to the team members who need it to respond to you. We use reputable, industry-standard service providers for hosting, email and analytics, and we review those arrangements regularly.</p>
+          <h2>Cookies</h2>
+          <p>This site uses a minimal set of cookies needed for analytics and session preferences. We do not use advertising trackers or cross-site profiling cookies. You can block cookies in your browser settings; the site's core content remains fully accessible without them.</p>
+          <h2>Changes to this policy</h2>
+          <p>If we update this policy, we'll post the revised version on this page with a new "last updated" date. Material changes will be highlighted clearly. We encourage you to check back occasionally.</p>`;
 
 const BLOG_NOSCRIPT = `
           <h1>Blog — Insights on Software, AI, Blockchain &amp; Marketing</h1>
@@ -59,7 +73,12 @@ const BLOG_NOSCRIPT = `
           <p>Blockchain Beyond Crypto: Real Business Use Cases — supply chains, digital identity and smart contracts, where blockchain actually delivers business value today.</p>
           <p>How to Choose the Right Software Development Partner — the questions to ask, the red flags to avoid, and how to protect your budget and timeline.</p>
           <p>SEO in the Age of AI Search: What Still Works — AI overviews are changing search; here's what still drives organic growth.</p>
-          <p>PPC vs SEO: Where Should You Invest First? — a practical framework for deciding between paid and organic channels based on your stage and goals.</p>`;
+          <p>PPC vs SEO: Where Should You Invest First? — a practical framework for deciding between paid and organic channels based on your stage and goals.</p>
+          <h2>Why we write</h2>
+          <p>We publish to share what we learn building software, AI systems and growth campaigns for real clients. Each article is written by the team, focused on practical decisions rather than theory: what to build first, what to avoid, and how to get the most from a limited budget. New pieces are added regularly.</p>
+          <h2>Topics we cover</h2>
+          <p>Software development and product engineering; applied AI, chatbots and workflow automation; blockchain, smart contracts and Web3; search engine optimisation including AI-era search; paid acquisition and conversion; and how to choose and work with a technical partner. If there's a topic you'd like us to cover, send us a note — reader questions often become our next article.</p>
+          <p>Prefer a monthly digest? Subscribe with your email address and we'll send one practical email a month — no spam, unsubscribe any time.</p>`;
 
 const BOOK_NOSCRIPT = `
           <h1>Book a Free Strategy Call</h1>
@@ -132,8 +151,11 @@ function applyMeta(html, { path: routePath, title, description, noscript }) {
   out = out.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   out = out.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(title)}" />`);
   out = out.replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(description)}" />`);
-  // noscript content
-  out = out.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>${noscript}\n        </noscript>`);
+  // fallback content — inject into #root (React replaces it on mount; crawlers read it)
+  out = out.replace(
+    /<div id="root"><div class="ssr-fallback"[\s\S]*?<\/div><\/div>/,
+    `<div id="root"><div class="ssr-fallback" style="max-width:1200px;margin:0 auto;padding:6rem 1.25rem;font-family:Inter,sans-serif;color:#475569">${noscript}\n          </div></div>`
+  );
   return out;
 }
 
