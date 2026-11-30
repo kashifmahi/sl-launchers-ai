@@ -175,7 +175,10 @@ for (const post of BLOG_POSTS) {
     `\n          <p><strong>${esc(post.category)}</strong> · ${esc(post.date)} · ${esc(post.readTime)}</p>` +
     post.content
       .map((b) => `\n          <h2>${esc(b.heading)}</h2>\n          <p>${esc(b.body)}</p>`)
-      .join("");
+      .join("") +
+    `\n          <h2>About SL Launchers</h2>` +
+    `\n          <p>SL Launchers is a software house serving clients worldwide. One senior team delivers web design and software development, AI development and automation, blockchain engineering, search engine optimisation, paid advertising and social media marketing — everything under one roof, so nothing gets lost between vendors.</p>` +
+    `\n          <p>Ready to put this into practice? Book a free 30-minute strategy call, or tell us about your project through the contact form — we respond within one business day with clear next steps.</p>`;
   const r = {
     path: `/blog/${post.slug}`,
     title: `${post.title} | SL Launchers`,
