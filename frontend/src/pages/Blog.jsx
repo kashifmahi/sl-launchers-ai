@@ -9,6 +9,7 @@ import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { BLOG_POSTS } from "../data/content";
+import { reportConversion } from "../lib/googleAds";
 
 const API = `${import.meta.env.VITE_BACKEND_URL}/api`;
 
@@ -27,6 +28,7 @@ export default function Blog() {
     setSending(true);
     try {
       await axios.post(`${API}/newsletter`, { email });
+      reportConversion("SIGNUP");
       toast.success("You're subscribed. Welcome aboard.");
       setEmail("");
     } catch {

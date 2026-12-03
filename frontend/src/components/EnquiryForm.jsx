@@ -5,6 +5,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { SERVICES, CONTACT } from "../data/content";
+import { reportConversion } from "../lib/googleAds";
 
 const API = `${import.meta.env.VITE_BACKEND_URL}/api`;
 
@@ -39,6 +40,7 @@ export default function EnquiryForm({ defaultService = "" }) {
     setSending(true);
     try {
       await axios.post(`${API}/enquiries`, form);
+      reportConversion("SUBMIT_LEAD_FORM");
       toast.success("Inquiry sent. We'll get back to you within one business day.");
       setForm({ ...initial, service: defaultService });
       setErrors({});
