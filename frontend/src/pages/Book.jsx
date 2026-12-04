@@ -14,11 +14,7 @@ const perks = [
 export default function Book() {
   return (
     <div data-testid="book-page">
-      <Seo
-        title="Book a Free Strategy Call"
-        description="Pick a time for a free 30-minute Google Meet call with SL Launchers about your website, app, AI, blockchain or marketing project."
-        path="/book"
-      />
+      <Seo path="/book" />
 
       <PageHero eyebrow="Book a call" title="Pick a time that" highlight="works for you" testid="book-hero" compact>
         <p>Choose a slot below and you'll get a calendar invite with a Google Meet link straight away.</p>

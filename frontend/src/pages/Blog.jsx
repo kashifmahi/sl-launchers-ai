@@ -40,11 +40,7 @@ export default function Blog() {
 
   return (
     <div data-testid="blog-page">
-      <Seo
-        title="Blog — Insights on Software, AI, Blockchain & Marketing"
-        description="Strategic insights for digital growth from SL Launchers: industry trends, practical guides and what's next in software, AI, blockchain and digital marketing."
-        path="/blog"
-      />
+      <Seo path="/blog" />
 
       <PageHero eyebrow="Insights" title="Strategic insights for" highlight="digital growth" testid="blog-hero">
         <p>Industry trends, practical guides and what's next in software, AI, blockchain and digital marketing.</p>
@@ -57,7 +53,7 @@ export default function Blog() {
             <Link to={`/blog/${featured.slug}`} className="block" data-testid="featured-post-link">
               <div className="card-lift rounded-2xl bg-white border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
                 <div className="relative min-h-64 lg:min-h-0 bg-ink overflow-hidden">
-                  <img src="/sl-hero.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-80" loading="lazy" />
+                  <img src="/sl-hero.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-80" loading="lazy"  width="1200" height="675" />
                   <span className="absolute top-5 left-5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0B1739]">Featured</span>
                 </div>
                 <div className="p-8 sm:p-10">

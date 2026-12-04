@@ -19,11 +19,7 @@ export default function Contact() {
 
   return (
     <div data-testid="contact-page">
-      <Seo
-        title="Contact — Start Your Project"
-        description="Tell SL Launchers about your project — web development, SEO, AI or blockchain — and we'll respond within one business day with clear next steps."
-        path="/contact"
-      />
+      <Seo path="/contact" />
 
       <PageHero eyebrow="Contact" title="Let's build something" highlight="great together" testid="contact-hero">
         <p>

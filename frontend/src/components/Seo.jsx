@@ -1,22 +1,23 @@
+import { seoFor } from "../data/seoMeta";
 import { Helmet } from "react-helmet-async";
 
 const SITE = "https://sllaunchers.com";
-const DEFAULT_DESC =
-  "SL Launchers builds websites, custom applications, AI automation and blockchain platforms — one accountable team serving clients worldwide.";
 
-export default function Seo({ title, description = DEFAULT_DESC, path = "/" }) {
-  const fullTitle = path === "/" ? title : `${title} | SL Launchers`;
+export default function Seo({ title, description, path = "/" }) {
+  // No-op during SSR: prerender script injects per-route meta directly.
+  if (typeof window === "undefined") return null;
+  const meta = title && description ? { title, description } : seoFor(path);
   const url = `${SITE}${path}`;
   return (
     <Helmet>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
+      <title>{meta.title}</title>
+      <meta name="description" content={meta.description} />
       <link rel="canonical" href={url} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={meta.title} />
+      <meta property="og:description" content={meta.description} />
       <meta property="og:url" content={url} />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={meta.title} />
+      <meta name="twitter:description" content={meta.description} />
     </Helmet>
   );
 }

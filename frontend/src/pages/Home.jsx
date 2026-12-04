@@ -77,7 +77,7 @@ function HeroVisual() {
             <Bot className="w-4 h-4 text-white" />
           </span>
           <div>
-            <div className="text-xs font-semibold text-[#0B1739]">AI Assistant</div>
+            <div className="text-xs font-semibold text-[#0B1739]">AI Assistant <span className="text-[9px] font-normal text-slate-400">(example)</span></div>
             <div className="text-[10px] text-emerald-600 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot" /> Online 24/7
             </div>
@@ -91,7 +91,7 @@ function HeroVisual() {
       {/* Smart contract card */}
       <div className="hidden sm:block absolute right-0 bottom-0 w-[220px] rounded-2xl glass-dark p-4 shadow-2xl shadow-black/40 floaty" style={{ animationDelay: "1.5s" }}>
         <div className="flex items-center justify-between">
-          <span className="text-[11px] text-slate-400 font-mono">Contract.sol</span>
+          <span className="text-[11px] text-slate-400 font-mono">Contract.sol <span className="text-[9px] text-slate-500">(example)</span></span>
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
         </div>
         <div className="mt-2 text-sm font-semibold text-white">Deployed &amp; verified</div>
@@ -102,16 +102,12 @@ function HeroVisual() {
       </div>
 
       {/* Performance badge */}
-      <div className="absolute right-2 sm:-right-4 top-0 rounded-xl bg-white px-3.5 py-2.5 shadow-xl shadow-blue-900/30 flex items-center gap-2.5 floaty" style={{ animationDelay: "0.8s" }}>
-        <Gauge className="w-5 h-5 text-emerald-500" />
-        <div>
-          <div className="text-[10px] text-slate-500 leading-none">Core Web Vitals</div>
-          <div className="text-xs font-bold text-[#0B1739] mt-1">Built to pass</div>
-        </div>
-      </div>
+
     </div>
   );
 }
+
+const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing" };
 
 export default function Home() {
   const [ai, chain, ...others] = [
@@ -122,11 +118,7 @@ export default function Home() {
 
   return (
     <div data-testid="home-page">
-      <Seo
-        title="SL Launchers — Software, AI & Blockchain. Built for Your Business."
-        description="From websites and custom applications to intelligent automation and blockchain platforms, SL Launchers brings development and digital growth together in one team."
-        path="/"
-      />
+      <Seo path="/" />
 
       {/* HERO */}
       <section className="relative bg-ink overflow-hidden pt-32 sm:pt-40 pb-20 sm:pb-28" data-testid="hero-section">
@@ -222,9 +214,9 @@ export default function Home() {
               { s: chain, img: "/sl-blockchain.webp", alt: "Connected blockchain blocks" },
             ].map(({ s, img, alt }, i) => (
               <Reveal key={s.id} delay={i * 0.06}>
-                <Link to={`/services#${s.id}`} className="group block h-full" data-testid={`service-card-${s.id}`}>
+                <Link to={`/services/${SLUG_FOR[s.id]}`} className="group block h-full" data-testid={`service-card-${s.id}`}>
                   <div className="relative h-full min-h-[380px] rounded-2xl overflow-hidden bg-ink">
-                    <img src={img} alt={alt} className="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                    <img src={img} alt={alt} className="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" loading="lazy" width="1200" height="675" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#060B1D] via-[#060B1D]/80 to-[#060B1D]/10" />
                     <div className="relative h-full flex flex-col justify-end p-8">
                       <span className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 backdrop-blur flex items-center justify-center">
@@ -253,7 +245,7 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
             {others.map((s, i) => (
               <Reveal key={s.id} delay={i * 0.05}>
-                <Link to={`/services#${s.id}`} className="group block h-full" data-testid={`service-card-${s.id}`}>
+                <Link to={`/services/${SLUG_FOR[s.id]}`} className="group block h-full" data-testid={`service-card-${s.id}`}>
                   <div className="card-lift h-full rounded-2xl bg-white border border-slate-200 p-7 flex flex-col">
                     <span className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center transition-colors duration-200 group-hover:bg-blue-600">
                       <s.icon className="w-5 h-5 text-blue-600 transition-colors duration-200 group-hover:text-white" />
@@ -293,7 +285,7 @@ export default function Home() {
                 The people who plan your product are the same people who build it and bring in customers. Fewer handovers, faster decisions, and one team that owns the result.
               </p>
               <div className="mt-8 rounded-2xl overflow-hidden border border-white/10 relative">
-                <img src="/sl-office.webp" alt="SL Launchers team collaborating in the office" className="w-full h-64 object-cover" loading="lazy" />
+                <img src="/sl-office.webp" alt="SL Launchers team collaborating in the office" className="w-full h-64 object-cover" loading="lazy"  width="1200" height="800" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060B1D]/70 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
                   {[{ i: Globe2, t: "Clients worldwide" }, { i: Clock, t: "Your time zone" }].map(({ i: I, t }) => (
@@ -417,7 +409,7 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
             {INDUSTRIES.map((ind, i) => (
               <Reveal key={ind.name} delay={i * 0.05}>
-                <Link to={`/services#${ind.service}`} className="group block h-full" data-testid={`industry-card-${i}`}>
+                <Link to={`/services/${SLUG_FOR[ind.service]}`} className="group block h-full" data-testid={`industry-card-${i}`}>
                   <div className="card-lift h-full rounded-2xl bg-white border border-slate-200 p-7 flex gap-5">
                     <span className="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md shadow-blue-600/20">
                       <ind.icon className="w-5 h-5 text-white" />

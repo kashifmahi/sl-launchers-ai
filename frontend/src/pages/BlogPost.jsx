@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
 import { BLOG_POSTS } from "../data/content";
@@ -32,9 +32,14 @@ export default function BlogPost() {
                 {post.title}
               </h1>
               <div className="flex items-center gap-4 mt-5 text-sm text-slate-400">
-                <span>{post.date}</span>
+                <span>{post.author}</span>
+                <span>·</span>
+                <time dateTime={post.datePublished}>{post.date}</time>
                 <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {post.readTime}</span>
               </div>
+              {post.image && (
+                <img src={post.image} alt={post.imageAlt} className="w-full h-64 object-cover rounded-lg mt-8" width="1200" height={post.image.includes('office') ? 800 : 675} loading="eager" />
+              )}
             </div>
           </Reveal>
         </div>
@@ -50,6 +55,51 @@ export default function BlogPost() {
               </div>
             </Reveal>
           ))}
+
+          <Reveal delay={0.1}>
+            <div className="mt-10">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0B1739]">Related services</h2>
+              <div className="flex flex-wrap gap-3 mt-4">
+                {post.serviceSlug && (
+                  <Link to={`/services/${post.serviceSlug}`} className="text-sm font-semibold text-blue-600 hover:text-blue-500 border border-blue-200 rounded-full px-4 py-2">
+                    {post.serviceName} <ArrowRight className="w-3.5 h-3.5 inline" />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </Reveal>
+
+          {post.relatedPosts?.length > 0 && (
+            <Reveal delay={0.12}>
+              <div className="mt-10">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0B1739]">Related reading</h2>
+                <div className="flex flex-wrap gap-3 mt-4">
+                  {post.relatedPosts.map((slug) => {
+                    const rel = BLOG_POSTS.find((p) => p.slug === slug);
+                    return rel ? (
+                      <Link key={slug} to={`/blog/${slug}`} className="text-sm font-semibold text-blue-600 hover:text-blue-500 border border-blue-200 rounded-full px-4 py-2">
+                        {rel.title}
+                      </Link>
+                    ) : null;
+                  })}
+                </div>
+              </div>
+            </Reveal>
+          )}
+
+          <Reveal delay={0.1}>
+            <div className="mt-10">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0B1739]">Keep reading</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                {post.related?.map((r) => (
+                  <Link key={r.slug} to={`/blog/${r.slug}`} className="card-lift rounded-xl bg-white border border-slate-200 p-5 block" data-testid={`related-${r.slug}`}>
+                    <span className="text-xs tracking-[0.2em] uppercase font-bold text-cyan-600">{r.category}</span>
+                    <h3 className="font-heading text-base font-semibold text-[#0B1739] mt-2">{r.title}</h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Reveal>
 
           <Reveal delay={0.1}>
             <div className="mt-14 rounded-xl bg-[#F3F7FF] border border-slate-200 p-8 text-center" data-testid="post-cta">

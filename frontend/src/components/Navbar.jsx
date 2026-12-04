@@ -9,6 +9,7 @@ const links = [
   { to: "/services", label: "Services" },
   { to: "/#industries", label: "Industries" },
   { to: "/blog", label: "Blog" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -40,8 +41,8 @@ export default function Navbar() {
         <Link to="/" className="flex items-center shrink-0" data-testid="logo-link" aria-label="SL Launchers home">
           <img
             src="/sl-logo-t.png"
-            alt="SL Launchers — Software Solutions"
-            className="h-10 sm:h-12 w-auto"
+            alt="SL Launchers"
+            className="h-10 sm:h-12 w-auto" width="1974" height="655"
           />
         </Link>
 

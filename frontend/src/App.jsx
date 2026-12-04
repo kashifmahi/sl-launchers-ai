@@ -1,7 +1,6 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -13,6 +12,10 @@ import BlogPost from "@/pages/BlogPost";
 import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import Book from "@/pages/Book";
+import About from "@/pages/About";
+import Terms from "@/pages/Terms";
+import ServiceDetail from "@/pages/ServiceDetail";
+import NotFound from "@/pages/NotFound";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -32,26 +35,26 @@ function ScrollToTop() {
 function App() {
   return (
     <div className="App">
-      <HelmetProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-          <Navbar />
-          <main>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/book" element={<Book />} />
-            </Routes>
-          </main>
-          <Footer />
-          <FloatingActions />
-          <Toaster position="top-center" richColors />
-        </BrowserRouter>
-      </HelmetProvider>
+      <ScrollToTop />
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <FloatingActions />
+      <Toaster position="top-center" richColors />
     </div>
   );
 }

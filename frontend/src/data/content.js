@@ -268,7 +268,15 @@ export const BLOG_POSTS = [
     excerpt:
       "From AI-assisted coding to automated testing and deployment, artificial intelligence is reshaping how modern software gets built — and what it means for your next project.",
     date: "Jan 2026",
-    readTime: "6 min read",
+    readTime: "2 min read",
+    image: "/sl-hero.webp",
+    imageAlt: "AI circuit brain illustration",
+    author: "SL Launchers Team",
+    datePublished: "2026-01-08",
+    dateModified: "2026-01-08",
+    serviceSlug: "ai-development",
+    serviceName: "AI Development & Automation",
+    relatedPosts: ["seo-in-the-age-of-ai-search", "choosing-web-development-partner"],
     featured: true,
     content: [
       {
@@ -296,7 +304,15 @@ export const BLOG_POSTS = [
     excerpt:
       "Supply chains, digital identity, smart contracts — where blockchain actually delivers measurable business value today.",
     date: "Jan 2026",
-    readTime: "5 min read",
+    readTime: "2 min read",
+    image: "/sl-blockchain.webp",
+    imageAlt: "Connected blockchain blocks",
+    author: "SL Launchers Team",
+    datePublished: "2026-01-08",
+    dateModified: "2026-01-08",
+    serviceSlug: "blockchain-development",
+    serviceName: "Blockchain Development",
+    relatedPosts: ["choosing-web-development-partner", "seo-in-the-age-of-ai-search"],
     featured: false,
     content: [
       {
@@ -328,7 +344,15 @@ export const BLOG_POSTS = [
     excerpt:
       "The questions to ask, the red flags to avoid, and how to protect your budget and timeline.",
     date: "Dec 2025",
-    readTime: "7 min read",
+    readTime: "2 min read",
+    image: "/sl-office.webp",
+    imageAlt: "Team collaborating in a software office",
+    author: "SL Launchers Team",
+    datePublished: "2026-01-08",
+    dateModified: "2026-01-08",
+    serviceSlug: "web-development",
+    serviceName: "Web Design & Software Development",
+    relatedPosts: ["ppc-vs-seo-where-to-invest", "blockchain-beyond-crypto"],
     featured: false,
     content: [
       {
@@ -356,7 +380,15 @@ export const BLOG_POSTS = [
     excerpt:
       "AI overviews are changing search. Here's what still drives organic growth — and what has changed for good.",
     date: "Dec 2025",
-    readTime: "5 min read",
+    readTime: "2 min read",
+    image: "/sl-hero.webp",
+    imageAlt: "Abstract AI search concept",
+    author: "SL Launchers Team",
+    datePublished: "2026-01-08",
+    dateModified: "2026-01-08",
+    serviceSlug: "seo",
+    serviceName: "Search Engine Optimization",
+    relatedPosts: ["how-ai-is-changing-software-development", "ppc-vs-seo-where-to-invest"],
     featured: false,
     content: [
       {
@@ -384,7 +416,15 @@ export const BLOG_POSTS = [
     excerpt:
       "A practical framework for deciding between paid and organic channels based on your stage and goals.",
     date: "Nov 2025",
-    readTime: "4 min read",
+    readTime: "1 min read",
+    image: "/sl-blockchain.webp",
+    imageAlt: "Analytics and growth concept",
+    author: "SL Launchers Team",
+    datePublished: "2026-01-08",
+    dateModified: "2026-01-08",
+    serviceSlug: "ppc",
+    serviceName: "PPC & Paid Advertising",
+    relatedPosts: ["seo-in-the-age-of-ai-search", "choosing-web-development-partner"],
     featured: false,
     content: [
       {

@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { CONTACT, SERVICES } from "../data/content";
+import { SERVICE_PAGES } from "../data/servicePages";
+
+const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing" };
 
 export default function Footer() {
   return (
@@ -10,8 +13,8 @@ export default function Footer() {
           <Link to="/" className="flex items-center" data-testid="footer-logo" aria-label="SL Launchers home">
             <img
               src="/sl-logo-t.png"
-              alt="SL Launchers — Software Solutions"
-              className="h-14 w-auto"
+              alt="SL Launchers"
+              className="h-14 w-auto" width="1974" height="655"
             />
           </Link>
           <p className="text-sm text-slate-400 mt-5 leading-relaxed">
@@ -24,7 +27,7 @@ export default function Footer() {
           <ul className="space-y-2.5">
             {SERVICES.map((s) => (
               <li key={s.id}>
-                <Link to={`/services#${s.id}`} className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid={`footer-service-${s.id}`}>
+                <Link to={`/services/${SLUG_FOR[s.id]}`} className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid={`footer-service-${s.id}`}>
                   {s.title}
                 </Link>
               </li>
@@ -39,6 +42,9 @@ export default function Footer() {
             <li><Link to="/services" className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid="footer-services">Services</Link></li>
             <li><Link to="/blog" className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid="footer-blog">Blog</Link></li>
             <li><Link to="/contact" className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid="footer-contact">Contact</Link></li>
+            <li><Link to="/about" className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid="footer-about">About</Link></li>
+            <li><Link to="/privacy" className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid="footer-privacy">Privacy Policy</Link></li>
+            <li><Link to="/terms" className="text-sm text-slate-400 hover:text-white transition-colors duration-200" data-testid="footer-terms">Terms of Service</Link></li>
           </ul>
         </div>
 

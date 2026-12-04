@@ -6,11 +6,7 @@ import { CONTACT } from "../data/content";
 export default function Privacy() {
   return (
     <div data-testid="privacy-page">
-      <Seo
-        title="Privacy Policy"
-        description="How SL Launchers collects, uses and protects your information."
-        path="/privacy"
-      />
+      <Seo path="/privacy" />
 
       <section className="relative overflow-hidden bg-ink pt-32 sm:pt-40 pb-14 sm:pb-16">
         <div className="absolute inset-0 bg-grid" />

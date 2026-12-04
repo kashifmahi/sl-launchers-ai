@@ -6,14 +6,12 @@ import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import { SERVICES, INDUSTRIES } from "../data/content";
 
+const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing" };
+
 export default function Services() {
   return (
     <div data-testid="services-page">
-      <Seo
-        title="Services — Web Development, AI, Blockchain & Marketing"
-        description="Full-stack growth services from SL Launchers: web design & software development, AI development & automation, blockchain, SEO, PPC and social media marketing."
-        path="/services"
-      />
+      <Seo path="/services" />
 
       <PageHero eyebrow="Our Expertise" title="Full-stack growth, from" highlight="code to customers" testid="services-hero">
         <p>Every service your business needs to build, launch and scale — delivered by one accountable team.</p>
@@ -52,7 +50,7 @@ export default function Services() {
                 </ul>
                 <div className="mt-auto">
                   <Button asChild variant="outline" className="rounded-full bg-white hover:bg-slate-50 border-slate-300 text-[#0B1739] min-h-11" data-testid={`service-cta-${s.id}`}>
-                    <Link to={`/contact?service=${encodeURIComponent(s.title)}`}>
+                    <Link to={`/services/${SLUG_FOR[s.id]}`}>
                       Enquire about this <ArrowRight className="ml-2 w-4 h-4" />
                     </Link>
                   </Button>
@@ -68,7 +66,7 @@ export default function Services() {
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Reveal>
             <div className="rounded-2xl overflow-hidden border border-slate-200 relative h-72">
-              <img src="/sl-hero.webp" alt="Artificial intelligence concept" className="w-full h-full object-cover" loading="lazy" />
+              <img src="/sl-hero.webp" alt="Artificial intelligence concept" className="w-full h-full object-cover" loading="lazy"  width="1200" height="675" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1739]/80 to-transparent flex items-end p-6">
                 <div>
                   <div className="text-xs tracking-[0.2em] uppercase font-bold text-cyan-300">AI Development</div>
@@ -79,7 +77,7 @@ export default function Services() {
           </Reveal>
           <Reveal delay={0.08}>
             <div className="rounded-2xl overflow-hidden border border-slate-200 relative h-72">
-              <img src="/sl-blockchain.webp" alt="Blockchain network concept" className="w-full h-full object-cover" loading="lazy" />
+              <img src="/sl-blockchain.webp" alt="Blockchain network concept" className="w-full h-full object-cover" loading="lazy"  width="1200" height="675" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1739]/80 to-transparent flex items-end p-6">
                 <div>
                   <div className="text-xs tracking-[0.2em] uppercase font-bold text-cyan-300">Blockchain Development</div>
