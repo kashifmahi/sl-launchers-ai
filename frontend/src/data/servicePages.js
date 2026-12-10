@@ -116,11 +116,11 @@ export const SERVICE_PAGES = {
         q: "Can AI integrate with the software I already use?",
         a: "Almost always. We connect AI to your CRM, helpdesk, website, spreadsheets and internal tools through their APIs or, where needed, custom connectors.",
       },
-{
-        h: "Getting started with AI",
-        p: "We begin with a free discovery call to understand where AI could genuinely help your business, then prototype the highest-value use case first. You'll see a working demo within weeks, not months, and we'll be honest about what's feasible with your data and budget before any commitment.",
+      {
+        q: "How do we get started with AI?",
+        a: "We begin with a free discovery call to understand where AI could genuinely help your business, then prototype the highest-value use case first. You'll see a working demo within weeks, not months, and we'll be honest about what's feasible with your data and budget before any commitment.",
       },
-        ],
+    ],
   },
   "blockchain-development": {
     id: "blockchain",
@@ -180,11 +180,11 @@ export const SERVICE_PAGES = {
         q: "Can you audit a contract written by another team?",
         a: "Yes. Independent audits are a core part of our blockchain work, with a written findings report and a re-review after fixes.",
       },
-{
-        h: "Getting started with blockchain",
-        p: "Every project begins with a free consultation to determine whether blockchain genuinely fits your use case. If it does, we map the architecture, choose the right network, and give you a fixed-scope proposal with clear milestones. If it doesn't, we'll tell you and suggest a simpler conventional approach instead.",
+      {
+        q: "How do we get started with blockchain?",
+        a: "Every project begins with a free consultation to determine whether blockchain genuinely fits your use case. If it does, we map the architecture, choose the right network, and give you a fixed-scope proposal with clear milestones. If it doesn't, we'll tell you and suggest a simpler conventional approach instead.",
       },
-        ],
+    ],
   },
   seo: {
     id: "seo",
@@ -372,11 +372,11 @@ export const SERVICE_PAGES = {
         q: "How do you measure social media success?",
         a: "Reach and engagement matter, but we report on what pays: profile visits, enquiries and leads attributed to social.",
       },
-{
-        h: "Getting started with social",
-        p: "We start by understanding your brand voice, your audience and your goals, then build a 30-day content plan for your approval. Once you're happy, we handle the rest — creating, scheduling, posting and engaging — while you focus on running your business. Monthly reviews keep the strategy aligned with what's actually working.",
+      {
+        q: "How do we get started with social media?",
+        a: "We start by understanding your brand voice, your audience and your goals, then build a 30-day content plan for your approval. Once you're happy, we handle the rest — creating, scheduling, posting and engaging — while you focus on running your business. Monthly reviews keep the strategy aligned with what's actually working.",
       },
-        ],
+    ],
   },
 };
 

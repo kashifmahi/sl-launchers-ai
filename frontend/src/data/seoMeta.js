@@ -21,7 +21,7 @@ export const SEO = {
     description: "Tell us about your project — web dev, SEO, AI or blockchain. We respond within one business day.",
   },
   "/privacy": {
-    title: "Privacy Policy | SL Launchers",
+    title: "Privacy Policy — How We Protect Your Data | SL Launchers",
     description: "How SL Launchers collects, uses and protects your information when you contact us or use our website.",
   },
   "/book": {
@@ -37,23 +37,23 @@ export const SEO = {
     description: "Terms and conditions for using the SL Launchers website and services.",
   },
   "/blog/how-ai-is-changing-software-development": {
-    title: "How AI Is Changing Software Development",
+    title: "AI in Software Development: 2026 Guide | SL Launchers",
     description: "From AI-assisted coding to automated testing, how artificial intelligence is reshaping modern software builds.",
   },
   "/blog/blockchain-beyond-crypto": {
-    title: "Blockchain Beyond Crypto: Real Business Use Cases",
+    title: "Real Business Use Cases for Blockchain | SL Launchers",
     description: "Supply chains, digital identity, smart contracts — where blockchain actually delivers business value today.",
   },
   "/blog/choosing-web-development-partner": {
-    title: "How to Choose the Right Software Development Partner",
+    title: "Choosing a Software Development Partner | SL Launchers",
     description: "The questions to ask, red flags to avoid, and how to protect your budget and timeline.",
   },
   "/blog/seo-in-the-age-of-ai-search": {
-    title: "SEO in the Age of AI Search: What Still Works",
+    title: "What Still Works in AI-Era SEO | SL Launchers",
     description: "AI overviews are changing search. Here's what still drives organic growth and what changed forever.",
   },
   "/blog/ppc-vs-seo-where-to-invest": {
-    title: "PPC vs SEO: Where Should You Invest First?",
+    title: "PPC vs SEO: Budget Guide | SL Launchers",
     description: "A practical framework for deciding between paid and organic channels based on your stage and goals.",
   },
   "/services/web-development": {

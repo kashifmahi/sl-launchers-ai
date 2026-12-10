@@ -810,8 +810,8 @@ var SERVICE_PAGES = {
 				a: "Almost always. We connect AI to your CRM, helpdesk, website, spreadsheets and internal tools through their APIs or, where needed, custom connectors."
 			},
 			{
-				h: "Getting started with AI",
-				p: "We begin with a free discovery call to understand where AI could genuinely help your business, then prototype the highest-value use case first. You'll see a working demo within weeks, not months, and we'll be honest about what's feasible with your data and budget before any commitment."
+				q: "How do we get started with AI?",
+				a: "We begin with a free discovery call to understand where AI could genuinely help your business, then prototype the highest-value use case first. You'll see a working demo within weeks, not months, and we'll be honest about what's feasible with your data and budget before any commitment."
 			}
 		]
 	},
@@ -873,8 +873,8 @@ var SERVICE_PAGES = {
 				a: "Yes. Independent audits are a core part of our blockchain work, with a written findings report and a re-review after fixes."
 			},
 			{
-				h: "Getting started with blockchain",
-				p: "Every project begins with a free consultation to determine whether blockchain genuinely fits your use case. If it does, we map the architecture, choose the right network, and give you a fixed-scope proposal with clear milestones. If it doesn't, we'll tell you and suggest a simpler conventional approach instead."
+				q: "How do we get started with blockchain?",
+				a: "Every project begins with a free consultation to determine whether blockchain genuinely fits your use case. If it does, we map the architecture, choose the right network, and give you a fixed-scope proposal with clear milestones. If it doesn't, we'll tell you and suggest a simpler conventional approach instead."
 			}
 		]
 	},
@@ -1062,8 +1062,8 @@ var SERVICE_PAGES = {
 				a: "Reach and engagement matter, but we report on what pays: profile visits, enquiries and leads attributed to social."
 			},
 			{
-				h: "Getting started with social",
-				p: "We start by understanding your brand voice, your audience and your goals, then build a 30-day content plan for your approval. Once you're happy, we handle the rest — creating, scheduling, posting and engaging — while you focus on running your business. Monthly reviews keep the strategy aligned with what's actually working."
+				q: "How do we get started with social media?",
+				a: "We start by understanding your brand voice, your audience and your goals, then build a 30-day content plan for your approval. Once you're happy, we handle the rest — creating, scheduling, posting and engaging — while you focus on running your business. Monthly reviews keep the strategy aligned with what's actually working."
 			}
 		]
 	}
@@ -1288,7 +1288,7 @@ var SEO = {
 		description: "Tell us about your project — web dev, SEO, AI or blockchain. We respond within one business day."
 	},
 	"/privacy": {
-		title: "Privacy Policy | SL Launchers",
+		title: "Privacy Policy — How We Protect Your Data | SL Launchers",
 		description: "How SL Launchers collects, uses and protects your information when you contact us or use our website."
 	},
 	"/book": {
@@ -1304,23 +1304,23 @@ var SEO = {
 		description: "Terms and conditions for using the SL Launchers website and services."
 	},
 	"/blog/how-ai-is-changing-software-development": {
-		title: "How AI Is Changing Software Development",
+		title: "AI in Software Development: 2026 Guide | SL Launchers",
 		description: "From AI-assisted coding to automated testing, how artificial intelligence is reshaping modern software builds."
 	},
 	"/blog/blockchain-beyond-crypto": {
-		title: "Blockchain Beyond Crypto: Real Business Use Cases",
+		title: "Real Business Use Cases for Blockchain | SL Launchers",
 		description: "Supply chains, digital identity, smart contracts — where blockchain actually delivers business value today."
 	},
 	"/blog/choosing-web-development-partner": {
-		title: "How to Choose the Right Software Development Partner",
+		title: "Choosing a Software Development Partner | SL Launchers",
 		description: "The questions to ask, red flags to avoid, and how to protect your budget and timeline."
 	},
 	"/blog/seo-in-the-age-of-ai-search": {
-		title: "SEO in the Age of AI Search: What Still Works",
+		title: "What Still Works in AI-Era SEO | SL Launchers",
 		description: "AI overviews are changing search. Here's what still drives organic growth and what changed forever."
 	},
 	"/blog/ppc-vs-seo-where-to-invest": {
-		title: "PPC vs SEO: Where Should You Invest First?",
+		title: "PPC vs SEO: Budget Guide | SL Launchers",
 		description: "A practical framework for deciding between paid and organic channels based on your stage and goals."
 	},
 	"/services/web-development": {
@@ -2765,7 +2765,7 @@ function Blog() {
 								className: "relative min-h-64 lg:min-h-0 bg-ink overflow-hidden",
 								children: [/* @__PURE__ */ jsx("img", {
 									src: "/sl-hero.webp",
-									alt: "",
+									alt: "SL Launchers journal — software, AI and marketing insights",
 									className: "absolute inset-0 w-full h-full object-cover opacity-80",
 									loading: "lazy",
 									width: "1200",
