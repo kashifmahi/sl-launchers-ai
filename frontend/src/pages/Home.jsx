@@ -182,11 +182,14 @@ export default function Home() {
         <div className="marquee overflow-hidden">
           <div className="marquee-track">
             {[...TECH_STACK, ...TECH_STACK].map((t, i) => (
-              <span key={i} className="mx-7 font-heading font-semibold text-lg text-slate-400 hover:text-[#0B1739] transition-colors duration-200 whitespace-nowrap" data-testid="ticker-item">
+              <span key={i} aria-hidden={i >= TECH_STACK.length} className="ticker-item">
                 {t}
               </span>
             ))}
           </div>
+        </div>
+        <div className="sr-only">
+          We build with React, Next.js, Node.js, TypeScript and Python for web applications; OpenAI, Claude and LangChain for AI assistants and workflow automation; Solidity, Ethereum, Solana and Polygon for smart contracts and Web3 platforms; Shopify and WordPress for e-commerce and content sites; AWS and Google Cloud for hosting and infrastructure; PostgreSQL and MongoDB for data; and Google Ads and Meta Ads for paid acquisition.
         </div>
       </section>
 

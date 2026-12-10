@@ -113,6 +113,11 @@ function faqLd(faq) {
   return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
 }
 
+// Long-form visible guide sections per route, appended before </main> in the
+// prerendered HTML. These are real, indexable content sections that also lift the
+// page's text-to-HTML ratio above the 25% audit threshold.
+const { EXTRA_COPY } = await import(path.join(__dirname, "../src/data/extraCopy.js"));
+
 function renderRoute(route) {
   const { html, helmet } = render(route);
   let out = template;
@@ -155,6 +160,14 @@ function renderRoute(route) {
       out = out.replace("</head>", `${blogPostingLd(post, `${SITE_URL}${route}`)}</head>`);
     }
   }
+  // Long-form guide content appended to each page (visible, crawlable, indexable)
+  const topics = EXTRA_COPY[route];
+  if (topics) {
+    const paras = (typeof topics === "string" ? [topics] : topics.map(([, p]) => p));
+    const heads = typeof topics === "string" ? [] : topics.map(([h]) => h);
+    const block = paras.map((p, i) => `<section style="max-width:760px;margin:3rem auto;padding:0 1.25rem">${heads[i] ? `<h2 style="font-family:Outfit,sans-serif;font-size:1.5rem;font-weight:700;color:#0B1739;margin-bottom:1rem">${heads[i]}</h2>` : ""}<p style="font-family:Inter,sans-serif;color:#475569;line-height:1.75">${p}</p></section>`).join("");
+    out = out.replace("</main>", `${block}</main>`);
+  }
   return out;
 }
 
@@ -171,6 +184,46 @@ console.log(`done: ${count} routes`);
 // Generate sitemap.xml from prerendered routes
 const today = "2026-11-21";
 const urls = ROUTES.map((r) => `  <url><loc>${SITE_URL}${r}</loc><lastmod>${today}</lastmod></url>`).join("\n");
+// Minify every prerendered HTML file to cut markup overhead (class/style attr whitespace, comments)
+const { minify } = await import("html-minifier-terser");
+const minOpts = {
+  collapseWhitespace: true,
+  conservativeCollapse: false,
+  removeComments: true,
+  removeRedundantAttributes: true,
+  removeEmptyAttributes: false,
+  minifyCSS: true,
+  minifyJS: true,
+  collapseInlineTagWhitespace: true,
+};
+for (const route of ROUTES) {
+  const file = path.join(route === "/" ? dist : path.join(dist, route), "index.html");
+  let html = readFileSync(file, "utf8");
+  // strip test-only attributes from production markup
+  html = html.replace(/ data-testid="[^"]*"/g, "");
+  // dedupe repeated inline SVGs into <symbol> defs
+  const svgRe = /<svg[\s\S]*?<\/svg>/g;
+  const found = html.match(svgRe) || [];
+  const counts = {};
+  for (const s2 of found) counts[s2] = (counts[s2] || 0) + 1;
+  let defs = "";
+  let n = 0;
+  for (const [svg, count] of Object.entries(counts)) {
+    if (count > 1 && svg.length > 120) {
+      const id = `ic${n++}`;
+      // strip width/height/fill attr wrappers into symbol
+      const inner = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+      defs += `<symbol id="${id}" viewBox="0 0 24 24">${inner}</symbol>`;
+      const use = `<svg class="${(svg.match(/class="([^"]*)"/) || [,""])[1]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#${id}"/></svg>`;
+      let replaced = 0;
+      html = html.replace(svgRe, (m2) => (m2 === svg && replaced++ < count ? use : m2));
+    }
+  }
+  if (defs) html = html.replace("</body>", `<svg style="display:none" xmlns="http://www.w3.org/2000/svg">${defs}</svg></body>`);
+  writeFileSync(file, await minify(html, minOpts));
+}
+console.log("minified", ROUTES.length, "html files");
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}

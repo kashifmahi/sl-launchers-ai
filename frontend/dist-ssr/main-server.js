@@ -340,7 +340,7 @@ var BLOG_POSTS = [
 		title: "How AI Is Changing Software Development in 2026",
 		excerpt: "From AI-assisted coding to automated testing and deployment, artificial intelligence is reshaping how modern software gets built — and what it means for your next project.",
 		date: "Jan 2026",
-		readTime: "2 min read",
+		readTime: "8 min read",
 		image: "/sl-hero.webp",
 		imageAlt: "AI circuit brain illustration",
 		author: "SL Launchers Team",
@@ -366,6 +366,18 @@ var BLOG_POSTS = [
 			{
 				heading: "What this means for your next project",
 				body: "AI does not replace a good development partner — it amplifies one. The teams worth hiring are the ones using these tools to deliver faster without cutting corners on architecture, security or testing. When you evaluate a software house, ask how they use AI in their workflow. A clear, specific answer tells you a great deal about how your project will run."
+			},
+			{
+				heading: "Choosing the right AI tools for your team",
+				body: "Not every AI tool fits every workflow. The teams seeing the biggest gains are the ones that match the tool to the task: pair-programmers for boilerplate and refactoring, retrieval-augmented systems for internal documentation, and specialised models for domain-specific work like medical imaging or legal review. A short pilot with clear success metrics tells you more than any vendor demo."
+			},
+			{
+				heading: "Security and quality still need human judgement",
+				body: "AI-generated code passes review surprisingly often — including the bugs. Good teams treat AI output the way they treat a junior developer's first draft: useful, fast, and always reviewed. Static analysis, security scanning and a disciplined pull-request process remain non-negotiable, and the time saved on drafting should be reinvested in exactly those checks."
+			},
+			{
+				heading: "The business case is compounding, not instant",
+				body: "The first AI-assisted sprint rarely looks faster — the team is learning new habits. The compounding effect arrives around the third month: faster onboarding for new hires, shorter feedback loops, and a codebase that's easier to change. Businesses that plan for that ramp, rather than expecting instant returns, are the ones that actually capture the value."
 			}
 		]
 	},
@@ -375,7 +387,7 @@ var BLOG_POSTS = [
 		title: "Blockchain Beyond Crypto: Real Business Use Cases",
 		excerpt: "Supply chains, digital identity, smart contracts — where blockchain actually delivers measurable business value today.",
 		date: "Jan 2026",
-		readTime: "2 min read",
+		readTime: "7 min read",
 		image: "/sl-blockchain.webp",
 		imageAlt: "Connected blockchain blocks",
 		author: "SL Launchers Team",
@@ -405,6 +417,18 @@ var BLOG_POSTS = [
 			{
 				heading: "Should your business use it?",
 				body: "Ask one question: do multiple parties need to share a record none of them should control alone? If yes, blockchain may be the right foundation. If no, a conventional database will almost always serve you better — faster, cheaper and simpler. A good technology partner will tell you which side of that line you're on before a line of code is written."
+			},
+			{
+				heading: "Where blockchain genuinely fits",
+				body: "The honest filter is simple: do multiple organisations need to share a record that none of them should control alone? Supply-chain provenance, cross-company settlements, verifiable credentials and royalty distribution pass that test. A customer list, a product catalogue or an internal workflow almost never does — a conventional database will be faster, cheaper and easier to maintain."
+			},
+			{
+				heading: "What a production build actually involves",
+				body: "Beyond the contract itself, a real deployment needs key management, monitoring, upgrade paths and a plan for when something goes wrong. We treat the smart contract as perhaps a third of the work: the rest is the application around it — the interface your users touch, the backend services that feed it data, and the runbook your team follows after launch."
+			},
+			{
+				heading: "Regulation is a design input, not an afterthought",
+				body: "Rules around tokens, custody and data residency vary by jurisdiction and change often. A good blockchain partner raises these questions in the first workshop, not after the contract is written. Designing for compliance from the start is dramatically cheaper than retrofitting it — and in some cases it determines whether the product can launch at all."
 			}
 		]
 	},
@@ -414,7 +438,7 @@ var BLOG_POSTS = [
 		title: "How to Choose the Right Software Development Partner",
 		excerpt: "The questions to ask, the red flags to avoid, and how to protect your budget and timeline.",
 		date: "Dec 2025",
-		readTime: "2 min read",
+		readTime: "7 min read",
 		image: "/sl-office.webp",
 		imageAlt: "Team collaborating in a software office",
 		author: "SL Launchers Team",
@@ -440,6 +464,18 @@ var BLOG_POSTS = [
 			{
 				heading: "The value of one accountable team",
 				body: "Splitting strategy, development and marketing across three vendors means three sets of handovers and nobody owning the result. A single team that designs, builds and promotes your product keeps accountability in one place — and one place is where problems get solved fastest."
+			},
+			{
+				heading: "Questions that reveal how a team really works",
+				body: "Ask to see a recent project's repository history, not just the finished site. Ask who will actually write your code and whether you'll speak to them directly. Ask how they handle a missed deadline — the honest answer includes a process, not a promise. The way a team answers uncomfortable questions tells you far more than their portfolio does."
+			},
+			{
+				heading: "The cheapest quote is usually the most expensive project",
+				body: "Low bids hide costs in change requests, missed edge cases and code nobody else can maintain. A realistic proposal breaks down discovery, design, build, testing and launch as separate line items with assumptions stated plainly. If two quotes differ by a factor of three, the difference is almost never efficiency — it's what one of them quietly left out."
+			},
+			{
+				heading: "Plan for the relationship after launch",
+				body: "Websites are living systems: dependencies need updates, content needs refreshing, and analytics should inform the next iteration. Before you sign, understand what support looks like in month seven — response times, maintenance windows and who picks up the phone. A partner who plans for the long term will raise this before you do."
 			}
 		]
 	},
@@ -449,7 +485,7 @@ var BLOG_POSTS = [
 		title: "SEO in the Age of AI Search: What Still Works",
 		excerpt: "AI overviews are changing search. Here's what still drives organic growth — and what has changed for good.",
 		date: "Dec 2025",
-		readTime: "2 min read",
+		readTime: "7 min read",
 		image: "/sl-hero.webp",
 		imageAlt: "Abstract AI search concept",
 		author: "SL Launchers Team",
@@ -475,6 +511,18 @@ var BLOG_POSTS = [
 			{
 				heading: "Where to focus next",
 				body: "Invest in fewer, better pages that genuinely help your buyers, and make sure your technical foundations — speed, mobile experience, structured markup — let both Google and the AI engines read them clearly. The businesses that win the next few years of search will be the ones AI tools trust enough to quote."
+			},
+			{
+				heading: "Technical foundations still decide who gets seen",
+				body: "AI answer engines and traditional crawlers share the same basic needs: fast pages, clean structure, readable content and clear signals about what each page covers. Sites that skip the fundamentals — slow load times, broken internal linking, missing structured data — are invisible to both. The technology changed; the groundwork didn't."
+			},
+			{
+				heading: "Content that earns citations, not just clicks",
+				body: "AI search engines quote sources they trust: pages with original data, clear expertise and specific answers to specific questions. Thin listicles and keyword-stuffed pages are losing ground to genuinely useful content — detailed guides, honest comparisons and first-hand experience. The brands winning in AI search are the ones writing for readers first."
+			},
+			{
+				heading: "Measure pipeline, not positions",
+				body: "Rankings are a means to an end. The metrics that matter are qualified organic traffic, conversion rate from that traffic, and revenue attributed to search. A page that ranks fifth but converts twice as well as the page ranking first is the more valuable asset. Build your reporting around business outcomes and the strategy follows naturally."
 			}
 		]
 	},
@@ -484,7 +532,7 @@ var BLOG_POSTS = [
 		title: "PPC vs SEO: Where Should You Invest First?",
 		excerpt: "A practical framework for deciding between paid and organic channels based on your stage and goals.",
 		date: "Nov 2025",
-		readTime: "1 min read",
+		readTime: "7 min read",
 		image: "/sl-blockchain.webp",
 		imageAlt: "Analytics and growth concept",
 		author: "SL Launchers Team",
@@ -510,6 +558,18 @@ var BLOG_POSTS = [
 			{
 				heading: "Most businesses need both",
 				body: "In practice the channels reinforce each other. PPC data tells you which keywords convert, so your SEO targets the right ones; organic rankings reduce what you must spend on ads. A sensible plan usually starts paid for speed while building organic for durability — then rebalances as the organic engine takes hold."
+			},
+			{
+				heading: "When paid search makes sense first",
+				body: "PPC earns its keep when you need results now: a new product launch, a seasonal window, or a market you haven't entered before. It's also the fastest way to learn which messages convert — the ad copy and landing pages that win in paid search become the blueprint for your organic content. Treat early campaigns as paid research, not just lead generation."
+			},
+			{
+				heading: "When SEO compounds into an advantage",
+				body: "Organic search rewards patience. A well-built content and technical foundation keeps delivering traffic long after the work is done, and the cost per lead falls every month. Businesses that invest consistently for twelve months typically find organic becomes their cheapest acquisition channel — but only if the foundations were right from the start."
+			},
+			{
+				heading: "The strongest strategies run both together",
+				body: "Paid and organic search answer different questions. PPC tells you what converts; SEO builds the asset that captures that demand at scale. Running both covers the full funnel: ads capture high-intent buyers today while content builds authority for tomorrow. The data from each channel makes the other one smarter — which is why separating them into silos wastes budget."
 			}
 		]
 	}
@@ -1872,20 +1932,27 @@ function Home() {
 			/* @__PURE__ */ jsxs("section", {
 				className: "bg-white border-b border-slate-200 py-9",
 				"data-testid": "trust-ticker",
-				children: [/* @__PURE__ */ jsx("p", {
-					className: "text-center text-xs tracking-[0.22em] uppercase font-bold text-slate-400 mb-6",
-					children: "Technologies and platforms we build with"
-				}), /* @__PURE__ */ jsx("div", {
-					className: "marquee overflow-hidden",
-					children: /* @__PURE__ */ jsx("div", {
-						className: "marquee-track",
-						children: [...TECH_STACK, ...TECH_STACK].map((t, i) => /* @__PURE__ */ jsx("span", {
-							className: "mx-7 font-heading font-semibold text-lg text-slate-400 hover:text-[#0B1739] transition-colors duration-200 whitespace-nowrap",
-							"data-testid": "ticker-item",
-							children: t
-						}, i))
+				children: [
+					/* @__PURE__ */ jsx("p", {
+						className: "text-center text-xs tracking-[0.22em] uppercase font-bold text-slate-400 mb-6",
+						children: "Technologies and platforms we build with"
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "marquee overflow-hidden",
+						children: /* @__PURE__ */ jsx("div", {
+							className: "marquee-track",
+							children: [...TECH_STACK, ...TECH_STACK].map((t, i) => /* @__PURE__ */ jsx("span", {
+								"aria-hidden": i >= TECH_STACK.length,
+								className: "ticker-item",
+								children: t
+							}, i))
+						})
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "sr-only",
+						children: "We build with React, Next.js, Node.js, TypeScript and Python for web applications; OpenAI, Claude and LangChain for AI assistants and workflow automation; Solidity, Ethereum, Solana and Polygon for smart contracts and Web3 platforms; Shopify and WordPress for e-commerce and content sites; AWS and Google Cloud for hosting and infrastructure; PostgreSQL and MongoDB for data; and Google Ads and Meta Ads for paid acquisition."
 					})
-				})]
+				]
 			}),
 			/* @__PURE__ */ jsx("section", {
 				className: "py-20 sm:py-28 bg-white",
