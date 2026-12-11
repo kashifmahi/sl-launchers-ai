@@ -1,6 +1,9 @@
 import asyncio
+import hashlib
+import hmac
+import json
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
+from fastapi import FastAPI, APIRouter, Query, Request, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -114,6 +117,78 @@ async def subscribe_newsletter(input: NewsletterSubscribe):
     doc['created_at'] = doc['created_at'].isoformat()
     await db.newsletter_subscribers.insert_one(doc)
     return obj
+
+
+class CalendlyEvent(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    event: str
+    invitee_name: Optional[str] = None
+    invitee_email: Optional[str] = None
+    invitee_timezone: Optional[str] = None
+    event_start: Optional[str] = None
+    event_end: Optional[str] = None
+    event_type_name: Optional[str] = None
+    meeting_url: Optional[str] = None
+    cancel_url: Optional[str] = None
+    reschedule_url: Optional[str] = None
+    payload: dict = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+def _verify_calendly_signature(raw_body: bytes, signature_header: Optional[str]) -> bool:
+    key = os.environ.get('CALENDLY_WEBHOOK_SIGNING_KEY')
+    if not key or not signature_header:
+        return False
+    parts = dict(p.split('=', 1) for p in signature_header.split(',') if '=' in p)
+    t, v1 = parts.get('t'), parts.get('v1')
+    if not t or not v1:
+        return False
+    expected = hmac.new(key.encode(), f"{t}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, v1)
+
+
+@api_router.post("/webhooks/calendly")
+async def calendly_webhook(request: Request):
+    raw = await request.body()
+    sig = request.headers.get('Calendly-Webhook-Signature')
+    if not _verify_calendly_signature(raw, sig):
+        raise HTTPException(status_code=401, detail="Invalid webhook signature")
+    try:
+        body = json.loads(raw)
+    except json.JSONDecodeError:
+        raise HTTPException(status_code=400, detail="Invalid JSON")
+    payload = body.get('payload') or {}
+    invitee = payload.get('invitee') or {}
+    scheduled = payload.get('scheduled_event') or {}
+    location = scheduled.get('location') or {}
+    event = CalendlyEvent(
+        event=body.get('event', ''),
+        invitee_name=invitee.get('name'),
+        invitee_email=invitee.get('email'),
+        invitee_timezone=invitee.get('timezone'),
+        event_start=scheduled.get('start_time'),
+        event_end=scheduled.get('end_time'),
+        event_type_name=(scheduled.get('event_type') or {}).get('name') or payload.get('event_type', {}).get('name') if isinstance(payload.get('event_type'), dict) else None,
+        meeting_url=location.get('join_url') or location.get('location'),
+        cancel_url=payload.get('cancel_url'),
+        reschedule_url=payload.get('reschedule_url'),
+        payload=body,
+    )
+    doc = event.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.calendly_events.insert_one(doc)
+    logger.info("Calendly webhook: %s from %s <%s>", event.event, event.invitee_name, event.invitee_email)
+    return {"received": True}
+
+
+@api_router.get("/calendly-events", response_model=List[CalendlyEvent])
+async def list_calendly_events(limit: int = Query(50, ge=1, le=200)):
+    docs = await db.calendly_events.find({}, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(limit)
+    for d in docs:
+        if isinstance(d['created_at'], str):
+            d['created_at'] = datetime.fromisoformat(d['created_at'])
+    return docs
 
 
 app.include_router(api_router)
