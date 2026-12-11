@@ -16,6 +16,9 @@ from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
+from scoring import score_enquiry
+from enrichment import enrich_person
+
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -68,6 +71,8 @@ class Enquiry(BaseModel):
     phone: Optional[str] = None
     service: Optional[str] = None
     message: str
+    scoring: Optional[dict] = None
+    enrichment: Optional[dict] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -90,6 +95,12 @@ async def root():
 @api_router.post("/enquiries", response_model=Enquiry)
 async def create_enquiry(input: EnquiryCreate):
     obj = Enquiry(**input.model_dump())
+    scoring, enrichment = await asyncio.gather(
+        score_enquiry(obj.name, obj.email, obj.message, obj.company, obj.service),
+        enrich_person(obj.email, obj.name, obj.company),
+    )
+    obj.scoring = scoring or {"ai_classified": False}
+    obj.enrichment = enrichment
     doc = obj.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.enquiries.insert_one(doc)
