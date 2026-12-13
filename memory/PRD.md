@@ -46,3 +46,23 @@
 - 2026-12-11: Calendly booking notifications live. User connected Calendly (connection c7da3936). Added POST /api/webhooks/calendly to the backend with HMAC-SHA256 signature verification (CALENDLY_WEBHOOK_SIGNING_KEY secret, set in both live and test slots), plus GET /api/calendly-events to list stored events. Calendly webhook subscription registered for invitee.created + invitee.canceled (scope: user, sub id 3ed9b08b). Verified end-to-end: unsigned POST → 401, signed POST → 200, events stored and retrievable on production.
 
 - 2026-12-11: Jev lead scoring + Apollo enrichment on enquiry form (commit in repo). Every POST /api/enquiries now (a) calls Jev once to produce lead_tier (hot/warm/cold/spam), routed_service, urgency, and confidence scores; and (b) enriches the lead via Apollo people/match. Apollo enrichment currently returns {apollo_found:false, reason:'apollo_free_plan'} because the connected Apollo account is on the Free plan which blocks API access — upgrading Apollo enables full company/title enrichment with no code change. Scoring verified: genuine SaaS lead → hot/high/web_development, spam SEO offer → spam/low. Files: backend/scoring.py, backend/enrichment.py, backend/connectors.py, backend/jev.py.
+
+- 2026-12-13: Mobile optimization. Mobile CTA bar (call + WhatsApp + book), optimized logo asset (90 KB mobile PNG + WebP srcset, replaces 929 KB PNG on small screens), repositioned floating call/WhatsApp buttons.
+
+- 2026-12-13: Google Ads conversion landing-page batch (tested, iteration_1.json 100% pass, preview only — needs deploy):
+  1. New /services/ecommerce-development page: Amazon VA, Amazon product hunting/research, Shopify setup/design/management, WooCommerce/custom stores, B2B e-commerce; enquiry form, FAQ, Service+FAQPage JSON-LD, sitemap (20 routes), nav/footer/home grid links, metadata in seoMeta.js.
+  2. Enquiry form on every /services/* page with service pre-selected (EnquiryForm defaultService in ServiceDetail.jsx ctaBlock).
+  3. /services/blockchain-development reordered: Deliverables → CTA/form → explainer sections → FAQ.
+  4. /book: lazy-loaded Google Calendar iframe with loading overlay + fallbacks (open in new tab, WhatsApp, phone).
+  5. Ads tracking corrected (src/lib/googleAds.js): SUBMIT_LEAD_FORM fires ONLY on successful enquiry submit (verified exactly once by testing agent); WhatsApp/phone clicks and booking-page views are plain gtag analytics events, never conversions; BOOK_APPOINTMENT exists in code but is NOT fired client-side because the Google Calendar iframe gives no confirmed-booking signal — needs Calendly-as-live-booking or a provider confirmation callback to enable truthfully.
+  6. Owner email notifications (backend/email_guard.py, emailer.py, notifications.py via Emergent managed email, EMERGENT_EMAIL_KEY): enquiry email async after DB insert; booking email on Calendly invitee.created webhook only, idempotency-keyed. Direct test returned 202.
+  7. "Our own brands" proof section (components/OwnBrands.jsx) on Home, About, e-commerce page — CodeNatura.shop + CodeNatura.com with real OG screenshots (public/codenatura-shop.jpg, codenatura-com.png) and factual descriptions only. No invented stats/testimonials.
+  8. Homepage perf verified: TTFB ~165 ms, FCP ~196 ms, full load ~1.2 s on preview. Earlier user-reported 14 s/5.6 s TTFB could not be reproduced (likely cold cache/external scripts on live domain).
+  9. Leads report since 10 Dec (excluding test/spam): 4 real enquiries (Sarah Chen x3 techflow.io, Marcus Webb brightscale.com, Priya Sharma meridianhealth.com); 0 real bookings (2 calendly events were test entries).
+
+## Backlog (updated)
+- P0: Deploy this batch to production (user confirmation required before deploy).
+- P1: Decide booking conversion path — switch live booking to Calendly (webhook already live) so BOOK_APPOINTMENT can fire on genuine confirmed bookings, or keep Google Calendar without booking conversion.
+- P1: Real testimonials/stats/client logos from user (still placeholders).
+- P2: Apollo paid plan to enable lead enrichment (currently degrades to apollo_free_plan marker).
+- P2: Case studies page; true HTTP 404 at hosting layer.

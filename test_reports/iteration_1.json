@@ -1,0 +1,22 @@
+{
+  "summary": "Full backend + frontend verification for SL Launchers Google Ads landing-page updates. Backend: POST /api/enquiries returns 200 with id + scoring; GET /api/calendly-events returns list. Frontend: Home shows ecommerce service card + CodeNatura brand cards; /services/ecommerce-development renders Amazon VA, product research, Shopify, WooCommerce, B2B sections, OwnBrands, FAQ, enquiry form pre-selected to 'E-commerce Development & Growth'; /services/blockchain-development DOM order is Deliverables → CTA/EnquiryForm → Sections → FAQ with service pre-selected to 'Blockchain Development'; /services/web-development and /services/ai-development have correct pre-selected service; /book has lazy iframe, booking-loading overlay visible initially then hides, and all fallback testids present; mobile 375px shows mobile CTA bar and floating WhatsApp/phone. Enquiry submit succeeded (success text shown); exactly one gtag conversion fired (SUBMIT_LEAD_FORM AW-18612251807/c68jCM7h3cQdEJ_ZgatF) and no unexpected conversions. Only console messages are benign third-party iframe requestStorageAccess warnings.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_enquiries_and_calendly.py",
+    "/app/test_reports/pytest/enquiries_calendly.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "notify_enquiry runs via asyncio.create_task after DB insert — good; ensure the task has its own exception handling/logging so email failures don't vanish silently.",
+    "Calendly webhook only acts on 'invitee.created' as required; recommend also verifying webhook signature if Calendly provides one for defence-in-depth."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "Two test enquiries submitted with emails containing 'test' (testperson_regression@example.com, testperson_ui_ecom@example.com) so they can be excluded from real-lead reports.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Enquiry form data-testids: enquiry-form, enquiry-name-input, enquiry-company-input, enquiry-email-input, enquiry-phone-input, enquiry-service-select (shadcn select; use evaluate to read textContent), enquiry-message-input, enquiry-submit-button. Service pre-selection verified via element textContent. booking-loading overlay disappears quickly once the iframe fires its load event — assert on initial DOM, not after wait.",
+  "rca of the issue": "No issues found."
+}
