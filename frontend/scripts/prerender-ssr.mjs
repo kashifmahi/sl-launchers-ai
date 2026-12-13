@@ -15,7 +15,7 @@ const { SERVICE_PAGES } = await import(path.join(__dirname, "../src/data/service
 const template = readFileSync(path.join(dist, "index.html"), "utf8");
 
 // Public routes to prerender (home + main pages + blog articles)
-const ROUTES = ["/", "/services", "/blog", "/contact", "/privacy", "/book", "/about", "/terms", "/services/web-development", "/services/ai-development", "/services/blockchain-development", "/services/seo", "/services/ppc", "/services/social-media-marketing"];
+const ROUTES = ["/", "/services", "/blog", "/contact", "/privacy", "/book", "/about", "/terms", "/services/web-development", "/services/ai-development", "/services/blockchain-development", "/services/seo", "/services/ppc", "/services/social-media-marketing", "/services/ecommerce-development"];
 for (const post of BLOG_POSTS) ROUTES.push(`/blog/${post.slug}`);
 
 

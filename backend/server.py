@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 
 from scoring import score_enquiry
 from enrichment import enrich_person
+from notifications import notify_enquiry, notify_booking
 
 
 ROOT_DIR = Path(__file__).parent
@@ -104,6 +105,7 @@ async def create_enquiry(input: EnquiryCreate):
     doc = obj.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.enquiries.insert_one(doc)
+    asyncio.create_task(notify_enquiry(obj.name, obj.email, obj.message, obj.company, obj.phone, obj.service, obj.scoring))
     return obj
 
 
@@ -190,6 +192,15 @@ async def calendly_webhook(request: Request):
     doc['created_at'] = doc['created_at'].isoformat()
     await db.calendly_events.insert_one(doc)
     logger.info("Calendly webhook: %s from %s <%s>", event.event, event.invitee_name, event.invitee_email)
+    if event.event == "invitee.created":
+        await notify_booking(
+            invitee_name=event.invitee_name or "Unknown",
+            invitee_email=event.invitee_email or "—",
+            event_start=event.event_start or "—",
+            event_end=event.event_end,
+            event_type=event.event_type_name,
+            meeting_url=event.meeting_url,
+        )
     return {"received": True}
 
 

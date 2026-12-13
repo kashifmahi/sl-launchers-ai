@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { CONTACT, SERVICES } from "../data/content";
 import { SERVICE_PAGES } from "../data/servicePages";
 
-const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing" };
+const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing", ecommerce: "ecommerce-development" };
 
 export default function Footer() {
   return (

@@ -128,7 +128,7 @@ export const SERVICE_PAGES = {
     title: "Blockchain Development",
     short: "Blockchain",
     intro:
-      "Strip away the speculation and a blockchain is a shared, tamper-evident record no single party controls. We design, audit and launch blockchain products built for production — where that property genuinely solves a business problem.",
+      "Smart contracts, dApps and Web3 platforms designed, audited and launched by engineers who ship production software. We build blockchain products that work in the real world — and we'll tell you straight if you don't need one.",
     sections: [
       {
         h: "Smart contract development",
@@ -143,17 +143,9 @@ export const SERVICE_PAGES = {
         p: "Before money moves through a contract, it should be reviewed line by line. Our audits check for the common vulnerability classes, logic errors and edge cases, with a written report and remediation guidance.",
       },
       {
-        h: "Honest advice on whether you need it",
-        p: "Ask one question: do multiple parties need to share a record none of them should control alone? If yes, blockchain may be the right foundation. If no, a conventional database will serve you faster and cheaper. A good partner tells you which side of that line you're on before a line of code is written.",
-      },
-      {
         h: "From idea to mainnet",
-        p: "We begin with a technical specification covering contract logic, edge cases and upgrade paths, then build and test on a testnet before any real value is at stake. Deployment includes monitoring and a clear runbook, and we're available for the critical first weeks after launch. Every engagement begins with a discovery workshop where we map your requirements, evaluate whether distributed ledger technology genuinely adds value compared to conventional databases, and recommend the most pragmatic approach for your timeline and budget. Throughout development you receive weekly builds, open repository access, and honest technical advice that prioritises long-term maintainability over short-term novelty.",
+        p: "We begin with a technical specification covering contract logic, edge cases and upgrade paths, then build and test on a testnet before any real value is at stake. Deployment includes monitoring and a clear runbook, and we're available for the critical first weeks after launch.",
       },
-      {
-        h: "Getting started with blockchain",
-        p: "Every project begins with a free consultation to determine whether blockchain genuinely fits your use case. If it does, we map the architecture and give you a fixed-scope proposal. If it doesn't, we'll tell you and suggest a simpler approach.",
-      }
     ],
     deliverables: [
       "Smart contracts written, tested and deployed to your chosen chain",
@@ -375,6 +367,66 @@ export const SERVICE_PAGES = {
       {
         q: "How do we get started with social media?",
         a: "We start by understanding your brand voice, your audience and your goals, then build a 30-day content plan for your approval. Once you're happy, we handle the rest — creating, scheduling, posting and engaging — while you focus on running your business. Monthly reviews keep the strategy aligned with what's actually working.",
+      },
+    ],
+  },
+  "ecommerce-development": {
+    id: "ecommerce",
+    slug: "ecommerce-development",
+    title: "E-commerce Development & Growth",
+    short: "E-commerce",
+    intro:
+      "Selling online is a system, not a storefront. We build and run e-commerce businesses end to end — Amazon, Shopify, WooCommerce and custom stores, plus the B2B platforms that move volume — with a team that runs its own brands on the same platforms we build for clients.",
+    sections: [
+      {
+        h: "Amazon virtual assistant services",
+        p: "Running an Amazon store well takes daily attention most owners don't have. Our Amazon virtual assistant service handles the operational load: product listing creation and optimisation, keyword and attribute updates, account and store management support, order and inventory coordination, and keeping your listings compliant so you stay selling.",
+      },
+      {
+        h: "Amazon product hunting & research",
+        p: "The difference between a product that sells and one that sits is research done before you commit. Our product hunting service analyses demand, competition, margins and seasonality to shortlist products worth launching — so you invest in inventory with evidence, not a hunch.",
+      },
+      {
+        h: "Shopify store setup, design & management",
+        p: "We build Shopify stores designed to convert from day one: clean product architecture, fast themes, trustworthy checkout and the apps that actually earn their subscription. After launch we manage and optimise the store — new products, promotions, conversion improvements and ongoing maintenance.",
+      },
+      {
+        h: "WooCommerce & custom stores",
+        p: "When you need more control than a hosted platform gives, we build WooCommerce and fully custom storefronts: bespoke catalogues, complex pricing and shipping rules, subscriptions, and integrations with the payment, inventory and fulfilment systems you already run.",
+      },
+      {
+        h: "B2B e-commerce solutions",
+        p: "Selling to businesses is different: negotiated pricing, bulk ordering, account hierarchies, credit terms and repeat-purchase workflows. We build B2B e-commerce platforms with the quoting, approval and reordering features wholesale buyers expect.",
+      },
+    ],
+    deliverables: [
+      "Store setup and configuration on your platform of choice",
+      "Product listing creation and optimisation (Amazon and your store)",
+      "Conversion-focused design and checkout",
+      "Payment, shipping and inventory integrations",
+      "Product research report for Amazon launches",
+      "Ongoing management and optimisation plan",
+    ],
+    faq: [
+      {
+        q: "What does an Amazon virtual assistant do?",
+        a: "An Amazon VA handles the day-to-day running of your store: creating and optimising listings, managing account and store tasks, updating keywords and attributes, and keeping everything compliant. It frees you to focus on sourcing and strategy instead of admin.",
+      },
+      {
+        q: "How does Amazon product hunting work?",
+        a: "We analyse demand, competition, margins and seasonality across categories, then shortlist products with a realistic path to profitability. You get a research report with the data behind each recommendation before you commit to inventory.",
+      },
+      {
+        q: "Do you build on Shopify or WooCommerce?",
+        a: "Both. Shopify is usually the faster, lower-maintenance choice; WooCommerce or a custom build makes sense when you need deeper control over pricing, shipping or integrations. We recommend based on your catalogue and how you fulfil, not on what's easiest for us.",
+      },
+      {
+        q: "Can you manage my store after launch?",
+        a: "Yes. Many clients hand over day-to-day management — adding products, running promotions, updating content and optimising conversion — so the store keeps improving rather than going stale.",
+      },
+      {
+        q: "Do you build B2B / wholesale stores?",
+        a: "Yes. We build B2B e-commerce with the features wholesale buyers need: negotiated and tiered pricing, bulk ordering, account hierarchies and fast reordering.",
       },
     ],
   },

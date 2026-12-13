@@ -6,7 +6,7 @@ import Seo from "../components/Seo";
 import { Button } from "../components/ui/button";
 import { SERVICES, INDUSTRIES } from "../data/content";
 
-const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing" };
+const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing", ecommerce: "ecommerce-development" };
 
 export default function Services() {
   return (

@@ -106,6 +106,22 @@ export const SERVICES = [
     ],
   },
   {
+    id: "ecommerce",
+    icon: ShoppingCart,
+    title: "E-commerce Development & Growth",
+    tagline: "Amazon, Shopify and custom stores that actually sell.",
+    description:
+      "Amazon VA services, product research, Shopify and WooCommerce builds, custom stores and B2B e-commerce — built and run by a team that runs its own brands.",
+    items: [
+      "Amazon Virtual Assistant Services",
+      "Amazon Product Hunting & Research",
+      "Shopify Store Setup & Management",
+      "WooCommerce & Custom Stores",
+      "B2B E-commerce Solutions",
+      "Conversion Optimisation",
+    ],
+  },
+  {
     id: "smm",
     icon: Megaphone,
     title: "Social Media Marketing",

@@ -6,8 +6,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { useTheme } from "next-themes";
 import { Toaster, toast } from "sonner";
-import { jsx, jsxs } from "react/jsx-runtime";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bot, Boxes, BrainCircuit, Briefcase, Building2, CalendarCheck, Check, CheckCircle2, ChevronDown, Clock, Code2, ExternalLink, Globe2, HeartPulse, Hotel, Mail, MapPin, Megaphone, Menu, MessageCircle, Phone, Search, ShieldCheck, ShoppingCart, Sparkles, Target, Video, Wrench, X } from "lucide-react";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Bot, Boxes, BrainCircuit, Briefcase, Building2, CalendarCheck, Check, CheckCircle2, ChevronDown, Clock, Code2, ExternalLink, Globe2, HeartPulse, Hotel, Loader2, Mail, MapPin, Megaphone, Menu, MessageCircle, Phone, Search, ShieldCheck, ShoppingCart, Sparkles, Target, Video, Wrench, X } from "lucide-react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
@@ -151,6 +151,21 @@ var SERVICES = [
 			"High-Converting Landing Pages",
 			"Ad Copy & Creative",
 			"Performance Reporting"
+		]
+	},
+	{
+		id: "ecommerce",
+		icon: ShoppingCart,
+		title: "E-commerce Development & Growth",
+		tagline: "Amazon, Shopify and custom stores that actually sell.",
+		description: "Amazon VA services, product research, Shopify and WooCommerce builds, custom stores and B2B e-commerce — built and run by a team that runs its own brands.",
+		items: [
+			"Amazon Virtual Assistant Services",
+			"Amazon Product Hunting & Research",
+			"Shopify Store Setup & Management",
+			"WooCommerce & Custom Stores",
+			"B2B E-commerce Solutions",
+			"Conversion Optimisation"
 		]
 	},
 	{
@@ -822,7 +837,7 @@ var SERVICE_PAGES = {
 		slug: "blockchain-development",
 		title: "Blockchain Development",
 		short: "Blockchain",
-		intro: "Strip away the speculation and a blockchain is a shared, tamper-evident record no single party controls. We design, audit and launch blockchain products built for production — where that property genuinely solves a business problem.",
+		intro: "Smart contracts, dApps and Web3 platforms designed, audited and launched by engineers who ship production software. We build blockchain products that work in the real world — and we'll tell you straight if you don't need one.",
 		sections: [
 			{
 				h: "Smart contract development",
@@ -837,16 +852,8 @@ var SERVICE_PAGES = {
 				p: "Before money moves through a contract, it should be reviewed line by line. Our audits check for the common vulnerability classes, logic errors and edge cases, with a written report and remediation guidance."
 			},
 			{
-				h: "Honest advice on whether you need it",
-				p: "Ask one question: do multiple parties need to share a record none of them should control alone? If yes, blockchain may be the right foundation. If no, a conventional database will serve you faster and cheaper. A good partner tells you which side of that line you're on before a line of code is written."
-			},
-			{
 				h: "From idea to mainnet",
-				p: "We begin with a technical specification covering contract logic, edge cases and upgrade paths, then build and test on a testnet before any real value is at stake. Deployment includes monitoring and a clear runbook, and we're available for the critical first weeks after launch. Every engagement begins with a discovery workshop where we map your requirements, evaluate whether distributed ledger technology genuinely adds value compared to conventional databases, and recommend the most pragmatic approach for your timeline and budget. Throughout development you receive weekly builds, open repository access, and honest technical advice that prioritises long-term maintainability over short-term novelty."
-			},
-			{
-				h: "Getting started with blockchain",
-				p: "Every project begins with a free consultation to determine whether blockchain genuinely fits your use case. If it does, we map the architecture and give you a fixed-scope proposal. If it doesn't, we'll tell you and suggest a simpler approach."
+				p: "We begin with a technical specification covering contract logic, edge cases and upgrade paths, then build and test on a testnet before any real value is at stake. Deployment includes monitoring and a clear runbook, and we're available for the critical first weeks after launch."
 			}
 		],
 		deliverables: [
@@ -1068,6 +1075,65 @@ var SERVICE_PAGES = {
 				a: "We start by understanding your brand voice, your audience and your goals, then build a 30-day content plan for your approval. Once you're happy, we handle the rest — creating, scheduling, posting and engaging — while you focus on running your business. Monthly reviews keep the strategy aligned with what's actually working."
 			}
 		]
+	},
+	"ecommerce-development": {
+		id: "ecommerce",
+		slug: "ecommerce-development",
+		title: "E-commerce Development & Growth",
+		short: "E-commerce",
+		intro: "Selling online is a system, not a storefront. We build and run e-commerce businesses end to end — Amazon, Shopify, WooCommerce and custom stores, plus the B2B platforms that move volume — with a team that runs its own brands on the same platforms we build for clients.",
+		sections: [
+			{
+				h: "Amazon virtual assistant services",
+				p: "Running an Amazon store well takes daily attention most owners don't have. Our Amazon virtual assistant service handles the operational load: product listing creation and optimisation, keyword and attribute updates, account and store management support, order and inventory coordination, and keeping your listings compliant so you stay selling."
+			},
+			{
+				h: "Amazon product hunting & research",
+				p: "The difference between a product that sells and one that sits is research done before you commit. Our product hunting service analyses demand, competition, margins and seasonality to shortlist products worth launching — so you invest in inventory with evidence, not a hunch."
+			},
+			{
+				h: "Shopify store setup, design & management",
+				p: "We build Shopify stores designed to convert from day one: clean product architecture, fast themes, trustworthy checkout and the apps that actually earn their subscription. After launch we manage and optimise the store — new products, promotions, conversion improvements and ongoing maintenance."
+			},
+			{
+				h: "WooCommerce & custom stores",
+				p: "When you need more control than a hosted platform gives, we build WooCommerce and fully custom storefronts: bespoke catalogues, complex pricing and shipping rules, subscriptions, and integrations with the payment, inventory and fulfilment systems you already run."
+			},
+			{
+				h: "B2B e-commerce solutions",
+				p: "Selling to businesses is different: negotiated pricing, bulk ordering, account hierarchies, credit terms and repeat-purchase workflows. We build B2B e-commerce platforms with the quoting, approval and reordering features wholesale buyers expect."
+			}
+		],
+		deliverables: [
+			"Store setup and configuration on your platform of choice",
+			"Product listing creation and optimisation (Amazon and your store)",
+			"Conversion-focused design and checkout",
+			"Payment, shipping and inventory integrations",
+			"Product research report for Amazon launches",
+			"Ongoing management and optimisation plan"
+		],
+		faq: [
+			{
+				q: "What does an Amazon virtual assistant do?",
+				a: "An Amazon VA handles the day-to-day running of your store: creating and optimising listings, managing account and store tasks, updating keywords and attributes, and keeping everything compliant. It frees you to focus on sourcing and strategy instead of admin."
+			},
+			{
+				q: "How does Amazon product hunting work?",
+				a: "We analyse demand, competition, margins and seasonality across categories, then shortlist products with a realistic path to profitability. You get a research report with the data behind each recommendation before you commit to inventory."
+			},
+			{
+				q: "Do you build on Shopify or WooCommerce?",
+				a: "Both. Shopify is usually the faster, lower-maintenance choice; WooCommerce or a custom build makes sense when you need deeper control over pricing, shipping or integrations. We recommend based on your catalogue and how you fulfil, not on what's easiest for us."
+			},
+			{
+				q: "Can you manage my store after launch?",
+				a: "Yes. Many clients hand over day-to-day management — adding products, running promotions, updating content and optimising conversion — so the store keeps improving rather than going stale."
+			},
+			{
+				q: "Do you build B2B / wholesale stores?",
+				a: "Yes. We build B2B e-commerce with the features wholesale buyers need: negotiated and tiered pricing, bulk ordering, account hierarchies and fast reordering."
+			}
+		]
 	}
 };
 Object.keys(SERVICE_PAGES);
@@ -1078,7 +1144,8 @@ var SLUG_FOR$2 = {
 	blockchain: "blockchain-development",
 	seo: "seo",
 	ppc: "ppc",
-	smm: "social-media-marketing"
+	smm: "social-media-marketing",
+	ecommerce: "ecommerce-development"
 };
 function Footer() {
 	return /* @__PURE__ */ jsxs("footer", {
@@ -1224,6 +1291,26 @@ function Footer() {
 		})]
 	});
 }
+// src/lib/googleAds.js
+var SEND_TO = {
+	SUBMIT_LEAD_FORM: "AW-18612251807/c68jCM7h3cQdEJ_ZgatF",
+	BOOK_APPOINTMENT: "AW-18612251807/7V5oCIT43MQdEJ_ZgatF",
+	SIGNUP: "AW-18612251807/9Lo4CJOy4sQdEJ_ZgatF"
+};
+function reportConversion(category, details = {}) {
+	if (typeof window.gtag !== "function" || !SEND_TO[category]) return;
+	window.gtag("event", "conversion", {
+		send_to: SEND_TO[category],
+		...details
+	});
+}
+function trackEvent(action, params = {}) {
+	if (typeof window.gtag !== "function") return;
+	window.gtag("event", action, params);
+}
+var trackWhatsAppClick = () => trackEvent("whatsapp_click", { event_category: "engagement" });
+var trackPhoneClick = () => trackEvent("phone_click", { event_category: "engagement" });
+var trackBookingPageView = () => trackEvent("booking_page_view", { event_category: "engagement" });
 // src/components/FloatingActions.jsx
 function FloatingActions() {
 	return /* @__PURE__ */ jsxs("div", {
@@ -1234,12 +1321,14 @@ function FloatingActions() {
 			target: "_blank",
 			rel: "noopener noreferrer",
 			"aria-label": "Chat on WhatsApp",
+			onClick: trackWhatsAppClick,
 			className: "w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 hover:scale-105 transition-transform duration-200 flex items-center justify-center",
 			"data-testid": "floating-whatsapp-button",
 			children: /* @__PURE__ */ jsx(MessageCircle, { className: "w-5 h-5" })
 		}), /* @__PURE__ */ jsx("a", {
 			href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
 			"aria-label": "Call us",
+			onClick: trackPhoneClick,
 			className: "w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:scale-105 transition-transform duration-200 flex items-center justify-center",
 			"data-testid": "floating-call-button",
 			children: /* @__PURE__ */ jsx(Phone, { className: "w-5 h-5" })
@@ -1268,6 +1357,7 @@ function MobileCtaBar() {
 				/* @__PURE__ */ jsx("a", {
 					href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
 					"aria-label": "Call us",
+					onClick: trackPhoneClick,
 					className: "w-11 h-11 shrink-0 rounded-xl bg-blue-600 text-white flex items-center justify-center",
 					"data-testid": "mobile-cta-call",
 					children: /* @__PURE__ */ jsx(Phone, { className: "w-5 h-5" })
@@ -1391,6 +1481,10 @@ var SEO = {
 		title: "PPC & Paid Advertising | SL Launchers",
 		description: "Google Ads, Meta ads and retargeting funnels that reduce acquisition costs and scale revenue predictably."
 	},
+	"/services/ecommerce-development": {
+		title: "E-commerce Development & Amazon Services | SL Launchers",
+		description: "Amazon VA services, product hunting, Shopify and WooCommerce store builds, custom stores and B2B e-commerce — built and run by a team that runs its own brands."
+	},
 	"/services/social-media-marketing": {
 		title: "Social Media Marketing | SL Launchers",
 		description: "Content strategy, social media management and AI-enhanced creative that turn followers into customers."
@@ -1462,19 +1556,6 @@ var Textarea = React$1.forwardRef(({ className, ...props }, ref) => {
 	});
 });
 Textarea.displayName = "Textarea";
-// src/lib/googleAds.js
-var SEND_TO = {
-	SUBMIT_LEAD_FORM: "AW-18612251807/c68jCM7h3cQdEJ_ZgatF",
-	BOOK_APPOINTMENT: "AW-18612251807/7V5oCIT43MQdEJ_ZgatF",
-	SIGNUP: "AW-18612251807/9Lo4CJOy4sQdEJ_ZgatF"
-};
-function reportConversion(category, details = {}) {
-	if (typeof window.gtag !== "function" || !SEND_TO[category]) return;
-	window.gtag("event", "conversion", {
-		send_to: SEND_TO[category],
-		...details
-	});
-}
 // src/components/EnquiryForm.jsx
 var API$1 = `https://sl-launchers-ai--5juga99h.preview.emergentagent.com/api`;
 var initial = {
@@ -1685,6 +1766,76 @@ function EnquiryForm({ defaultService = "" }) {
 		]
 	});
 }
+// src/components/OwnBrands.jsx
+var BRANDS = [{
+	name: "CodeNatura.shop",
+	url: "https://codenatura.shop",
+	logo: "/codenatura-shop.jpg",
+	logoAlt: "Code Natura logo",
+	blurb: "A Himalayan shilajit brand for the UK market — resin, capsules and drops, lab-tested, with free UK delivery over a minimum order."
+}, {
+	name: "CodeNatura.com",
+	url: "https://codenatura.com",
+	logo: "/codenatura-com.png",
+	logoAlt: "Code Natura Europe logo",
+	blurb: "The European sister store — premium Himalayan shilajit resin, lab-tested with 80+ minerals and no additives, shipping across Europe in six languages."
+}];
+function OwnBrands({ compact = false }) {
+	return /* @__PURE__ */ jsx("section", {
+		className: "py-16 sm:py-24 bg-white border-y border-slate-200",
+		"data-testid": "own-brands",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "max-w-[1200px] mx-auto px-5 sm:px-8",
+			children: [
+				/* @__PURE__ */ jsx("span", {
+					className: "text-xs tracking-[0.25em] uppercase font-bold text-blue-600",
+					children: "Our own brands"
+				}),
+				/* @__PURE__ */ jsx("h2", {
+					className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739] mt-4 max-w-2xl",
+					children: "We run our own stores. So we know what works."
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "text-base sm:text-lg text-slate-500 mt-4 max-w-2xl",
+					children: "These e-commerce brands are built and run by our own team — the same platforms, tools and processes we use for clients."
+				}),
+				/* @__PURE__ */ jsx("div", {
+					className: `grid grid-cols-1 ${compact ? "" : "md:grid-cols-2"} gap-6 mt-10`,
+					children: BRANDS.map((b) => /* @__PURE__ */ jsxs("a", {
+						href: b.url,
+						target: "_blank",
+						rel: "noopener noreferrer",
+						className: "group rounded-2xl bg-[#F5F8FF] border border-slate-200 overflow-hidden hover:shadow-lg hover:shadow-blue-900/10 transition-shadow duration-200",
+						"data-testid": `brand-${b.name.replace(/\./g, "-")}`,
+						children: [/* @__PURE__ */ jsx("div", {
+							className: "aspect-[1200/630] bg-white overflow-hidden",
+							children: /* @__PURE__ */ jsx("img", {
+								src: b.logo,
+								alt: b.logoAlt,
+								className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",
+								loading: "lazy",
+								width: "1200",
+								height: "630"
+							})
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "p-6",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "font-heading font-bold text-[#0B1739]",
+									children: b.name
+								}), /* @__PURE__ */ jsx(ExternalLink, { className: "w-4 h-4 text-blue-600" })]
+							}), /* @__PURE__ */ jsx("p", {
+								className: "text-sm text-slate-500 mt-2 leading-relaxed",
+								children: b.blurb
+							})]
+						})]
+					}, b.name))
+				})
+			]
+		})
+	});
+}
 // src/components/ui/accordion.jsx
 var Accordion = AccordionPrimitive.Root;
 var AccordionItem = React$1.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(AccordionPrimitive.Item, {
@@ -1875,7 +2026,8 @@ var SLUG_FOR$1 = {
 	blockchain: "blockchain-development",
 	seo: "seo",
 	ppc: "ppc",
-	smm: "social-media-marketing"
+	smm: "social-media-marketing",
+	ecommerce: "ecommerce-development"
 };
 function Home() {
 	const [ai, chain, ...others] = [
@@ -2129,6 +2281,7 @@ function Home() {
 					]
 				})
 			}),
+			/* @__PURE__ */ jsx(OwnBrands, {}),
 			/* @__PURE__ */ jsxs("section", {
 				className: "relative py-20 sm:py-28 bg-ink overflow-hidden",
 				"data-testid": "why-section",
@@ -2518,7 +2671,8 @@ var SLUG_FOR = {
 	blockchain: "blockchain-development",
 	seo: "seo",
 	ppc: "ppc",
-	smm: "social-media-marketing"
+	smm: "social-media-marketing",
+	ecommerce: "ecommerce-development"
 };
 function Services() {
 	return /* @__PURE__ */ jsxs("div", {
@@ -3324,6 +3478,10 @@ var perks = [
 	}
 ];
 function Book() {
+	const [iframeLoaded, setIframeLoaded] = useState(false);
+	useEffect(() => {
+		trackBookingPageView();
+	}, []);
 	return /* @__PURE__ */ jsxs("div", {
 		"data-testid": "book-page",
 		children: [
@@ -3360,20 +3518,41 @@ function Book() {
 							})
 						}, p.title)), /* @__PURE__ */ jsx(Reveal, {
 							delay: .25,
-							children: /* @__PURE__ */ jsxs("p", {
-								className: "text-sm text-slate-500 px-1 pt-2",
-								children: [
-									"No slot that suits you?",
-									" ",
-									/* @__PURE__ */ jsxs("a", {
-										href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi SL Launchers, I'd like to book a call.")}`,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-500",
-										"data-testid": "book-whatsapp",
-										children: [/* @__PURE__ */ jsx(MessageCircle, { className: "w-4 h-4" }), " Message us on WhatsApp"]
-									})
-								]
+							children: /* @__PURE__ */ jsxs("div", {
+								className: "text-sm text-slate-500 px-1 pt-2 space-y-3",
+								children: [/* @__PURE__ */ jsx("p", { children: "Prefer to book another way?" }), /* @__PURE__ */ jsxs("div", {
+									className: "flex flex-col gap-2.5",
+									children: [
+										/* @__PURE__ */ jsxs("a", {
+											href: BOOKING_URL,
+											target: "_blank",
+											rel: "noopener noreferrer",
+											className: "inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-blue-500",
+											"data-testid": "book-open-new-tab-side",
+											children: [/* @__PURE__ */ jsx(ExternalLink, { className: "w-4 h-4" }), " Open booking calendar in a new tab"]
+										}),
+										/* @__PURE__ */ jsxs("a", {
+											href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi SL Launchers, I'd like to book a call.")}`,
+											target: "_blank",
+											rel: "noopener noreferrer",
+											onClick: trackWhatsAppClick,
+											className: "inline-flex items-center gap-2 font-semibold text-[#1faa53] hover:text-[#25D366]",
+											"data-testid": "book-whatsapp",
+											children: [/* @__PURE__ */ jsx(MessageCircle, { className: "w-4 h-4" }), " Message us on WhatsApp"]
+										}),
+										/* @__PURE__ */ jsxs("a", {
+											href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
+											onClick: trackPhoneClick,
+											className: "inline-flex items-center gap-2 font-semibold text-[#0B1739] hover:text-blue-600",
+											"data-testid": "book-phone",
+											children: [
+												/* @__PURE__ */ jsx(Phone, { className: "w-4 h-4" }),
+												" Call ",
+												CONTACT.phone
+											]
+										})
+									]
+								})]
 							})
 						})]
 					}), /* @__PURE__ */ jsx(Reveal, {
@@ -3381,11 +3560,22 @@ function Book() {
 						children: /* @__PURE__ */ jsxs("div", {
 							className: "rounded-2xl bg-white border border-slate-200 shadow-xl shadow-blue-900/5 overflow-hidden",
 							"data-testid": "booking-widget",
-							children: [/* @__PURE__ */ jsx("iframe", {
-								src: `${BOOKING_URL}?gv=true`,
-								title: "Book a call with SL Launchers",
-								className: "w-full h-[720px] border-0",
-								loading: "lazy"
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "relative",
+								children: [!iframeLoaded && /* @__PURE__ */ jsxs("div", {
+									className: "absolute inset-0 h-[720px] flex flex-col items-center justify-center gap-3 text-slate-400 bg-white",
+									"data-testid": "booking-loading",
+									children: [/* @__PURE__ */ jsx(Loader2, { className: "w-8 h-8 animate-spin text-blue-600" }), /* @__PURE__ */ jsx("p", {
+										className: "text-sm",
+										children: "Loading the booking calendar…"
+									})]
+								}), /* @__PURE__ */ jsx("iframe", {
+									src: `${BOOKING_URL}?gv=true`,
+									title: "Book a call with SL Launchers",
+									className: "w-full h-[720px] border-0",
+									loading: "lazy",
+									onLoad: () => setIframeLoaded(true)
+								})]
 							}), /* @__PURE__ */ jsx("div", {
 								className: "border-t border-slate-200 px-5 py-3 text-right",
 								children: /* @__PURE__ */ jsxs("a", {
@@ -3523,7 +3713,8 @@ function About() {
 						}) })
 					]
 				})
-			})
+			}),
+			/* @__PURE__ */ jsx(OwnBrands, { compact: true })
 		]
 	});
 }
@@ -3617,137 +3808,164 @@ function ServiceDetail() {
 				testid: "service-detail-hero",
 				children: /* @__PURE__ */ jsx("p", { children: service.intro })
 			}),
-			/* @__PURE__ */ jsx("section", {
-				className: "py-16 sm:py-24 bg-white",
-				"data-testid": "service-sections",
-				children: /* @__PURE__ */ jsx("div", {
-					className: "max-w-[1200px] mx-auto px-5 sm:px-8",
+			(() => {
+				const ctaBlock = /* @__PURE__ */ jsx("section", {
+					className: "py-16 sm:py-24 bg-[#F3F7FF] border-t border-slate-200",
+					"data-testid": "service-cta",
 					children: /* @__PURE__ */ jsx("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 gap-8",
-						children: service.sections.map((s, i) => /* @__PURE__ */ jsx(Reveal, {
-							delay: i * .05,
-							children: /* @__PURE__ */ jsxs("div", {
-								className: "rounded-xl bg-white border border-slate-200 p-8 h-full",
-								children: [/* @__PURE__ */ jsx("h2", {
-									className: "font-heading text-2xl font-bold text-[#0B1739]",
-									children: s.h
+						className: "max-w-3xl mx-auto px-5 sm:px-8",
+						children: /* @__PURE__ */ jsxs(Reveal, { children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "text-center",
+								children: [/* @__PURE__ */ jsxs("h2", {
+									className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739]",
+									children: [
+										"Ready to talk about ",
+										service.short.toLowerCase(),
+										"?"
+									]
 								}), /* @__PURE__ */ jsx("p", {
-									className: "text-base text-slate-500 leading-relaxed mt-4",
-									children: s.p
+									className: "text-base sm:text-lg text-slate-500 mt-5",
+									children: "Tell us about your project and we'll respond within one business day with clear next steps."
 								})]
+							}),
+							/* @__PURE__ */ jsx("div", {
+								className: "mt-10 rounded-2xl bg-white border border-slate-200 shadow-xl shadow-blue-900/5 p-6 sm:p-10",
+								children: /* @__PURE__ */ jsx(EnquiryForm, { defaultService: service.title })
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex flex-wrap justify-center items-center gap-3 mt-8 text-center",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-sm text-slate-500",
+									children: "Prefer to talk first?"
+								}), /* @__PURE__ */ jsx(Button, {
+									asChild: true,
+									size: "lg",
+									variant: "outline",
+									className: "rounded-md bg-white hover:bg-slate-50 border-slate-300 text-[#0B1739] px-8 min-h-12",
+									"data-testid": "service-cta-book",
+									children: /* @__PURE__ */ jsx(Link, {
+										to: "/book",
+										children: "Book a Free Call"
+									})
+								})]
+							}),
+							/* @__PURE__ */ jsxs("p", {
+								className: "text-sm text-slate-400 mt-6 text-center",
+								children: [
+									"Or reach us directly at ",
+									CONTACT.email,
+									" · ",
+									CONTACT.phone
+								]
 							})
-						}, i))
+						] })
 					})
-				})
-			}),
-			/* @__PURE__ */ jsx("section", {
-				className: "py-16 sm:py-24 bg-[#F3F7FF] border-y border-slate-200",
-				"data-testid": "service-deliverables",
-				children: /* @__PURE__ */ jsxs("div", {
-					className: "max-w-[1200px] mx-auto px-5 sm:px-8",
-					children: [/* @__PURE__ */ jsxs(Reveal, { children: [/* @__PURE__ */ jsx("span", {
-						className: "text-xs tracking-[0.25em] uppercase font-bold text-blue-600",
-						children: "What You Get"
-					}), /* @__PURE__ */ jsx("h2", {
-						className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739] mt-4",
-						children: "Deliverables"
-					})] }), /* @__PURE__ */ jsx("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-10 max-w-3xl",
-						children: service.deliverables.map((d) => /* @__PURE__ */ jsx(Reveal, { children: /* @__PURE__ */ jsxs("div", {
-							className: "flex items-start gap-3",
-							children: [/* @__PURE__ */ jsx(Check, { className: "w-5 h-5 text-cyan-500 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", {
-								className: "text-base text-slate-600",
-								children: d
-							})]
-						}) }, d))
-					})]
-				})
-			}),
-			/* @__PURE__ */ jsx("section", {
-				className: "py-16 sm:py-24 bg-white",
-				"data-testid": "service-faq",
-				children: /* @__PURE__ */ jsxs("div", {
-					className: "max-w-3xl mx-auto px-5 sm:px-8",
-					children: [/* @__PURE__ */ jsxs(Reveal, { children: [/* @__PURE__ */ jsx("span", {
-						className: "text-xs tracking-[0.25em] uppercase font-bold text-blue-600",
-						children: "FAQ"
-					}), /* @__PURE__ */ jsxs("h2", {
-						className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739] mt-4",
-						children: ["Common questions about ", service.short.toLowerCase()]
-					})] }), /* @__PURE__ */ jsx(Reveal, {
-						delay: .1,
-						children: /* @__PURE__ */ jsx(Accordion, {
-							type: "single",
-							collapsible: true,
-							className: "mt-10",
-							"data-testid": "service-faq-accordion",
-							children: service.faq.map((f, i) => /* @__PURE__ */ jsxs(AccordionItem, {
-								value: `faq-${i}`,
-								children: [/* @__PURE__ */ jsx(AccordionTrigger, {
-									className: "text-left font-heading font-semibold text-[#0B1739]",
-									children: f.q
-								}), /* @__PURE__ */ jsx(AccordionContent, {
-									className: "text-slate-500 leading-relaxed",
-									children: f.a
-								})]
+				}, "cta");
+				const sectionsBlock = /* @__PURE__ */ jsx("section", {
+					className: "py-16 sm:py-24 bg-white",
+					"data-testid": "service-sections",
+					children: /* @__PURE__ */ jsx("div", {
+						className: "max-w-[1200px] mx-auto px-5 sm:px-8",
+						children: /* @__PURE__ */ jsx("div", {
+							className: "grid grid-cols-1 md:grid-cols-2 gap-8",
+							children: service.sections.map((s, i) => /* @__PURE__ */ jsx(Reveal, {
+								delay: i * .05,
+								children: /* @__PURE__ */ jsxs("div", {
+									className: "rounded-xl bg-white border border-slate-200 p-8 h-full",
+									children: [/* @__PURE__ */ jsx("h2", {
+										className: "font-heading text-2xl font-bold text-[#0B1739]",
+										children: s.h
+									}), /* @__PURE__ */ jsx("p", {
+										className: "text-base text-slate-500 leading-relaxed mt-4",
+										children: s.p
+									})]
+								})
 							}, i))
 						})
-					})]
-				})
-			}),
-			/* @__PURE__ */ jsx("section", {
-				className: "py-16 sm:py-24 bg-[#F3F7FF] border-t border-slate-200",
-				"data-testid": "service-cta",
-				children: /* @__PURE__ */ jsx("div", {
-					className: "max-w-3xl mx-auto px-5 sm:px-8 text-center",
-					children: /* @__PURE__ */ jsxs(Reveal, { children: [
-						/* @__PURE__ */ jsxs("h2", {
-							className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739]",
-							children: [
-								"Ready to talk about ",
-								service.short.toLowerCase(),
-								"?"
-							]
-						}),
-						/* @__PURE__ */ jsx("p", {
-							className: "text-base sm:text-lg text-slate-500 mt-5",
-							children: "Tell us about your project and we'll respond within one business day with clear next steps."
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "flex flex-wrap justify-center gap-4 mt-8",
-							children: [/* @__PURE__ */ jsx(Button, {
-								asChild: true,
-								size: "lg",
-								className: "rounded-md bg-blue-600 hover:bg-blue-500 text-white px-8 min-h-12",
-								"data-testid": "service-cta-contact",
-								children: /* @__PURE__ */ jsxs(Link, {
-									to: `/contact?service=${encodeURIComponent(service.title)}`,
-									children: ["Discuss Your Project ", /* @__PURE__ */ jsx(ArrowRight, { className: "ml-2 w-4 h-4" })]
-								})
-							}), /* @__PURE__ */ jsx(Button, {
-								asChild: true,
-								size: "lg",
-								variant: "outline",
-								className: "rounded-md bg-white hover:bg-slate-50 border-slate-300 text-[#0B1739] px-8 min-h-12",
-								"data-testid": "service-cta-book",
-								children: /* @__PURE__ */ jsx(Link, {
-									to: "/book",
-									children: "Book a Free Call"
-								})
-							})]
-						}),
-						/* @__PURE__ */ jsxs("p", {
-							className: "text-sm text-slate-400 mt-6",
-							children: [
-								"Or reach us directly at ",
-								CONTACT.email,
-								" · ",
-								CONTACT.phone
-							]
-						})
-					] })
-				})
-			})
+					})
+				}, "sections");
+				const deliverablesBlock = /* @__PURE__ */ jsx("section", {
+					className: "py-16 sm:py-24 bg-[#F3F7FF] border-y border-slate-200",
+					"data-testid": "service-deliverables",
+					children: /* @__PURE__ */ jsxs("div", {
+						className: "max-w-[1200px] mx-auto px-5 sm:px-8",
+						children: [/* @__PURE__ */ jsxs(Reveal, { children: [/* @__PURE__ */ jsx("span", {
+							className: "text-xs tracking-[0.25em] uppercase font-bold text-blue-600",
+							children: "What You Get"
+						}), /* @__PURE__ */ jsx("h2", {
+							className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739] mt-4",
+							children: "Deliverables"
+						})] }), /* @__PURE__ */ jsx("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-10 max-w-3xl",
+							children: service.deliverables.map((d) => /* @__PURE__ */ jsx(Reveal, { children: /* @__PURE__ */ jsxs("div", {
+								className: "flex items-start gap-3",
+								children: [/* @__PURE__ */ jsx(Check, { className: "w-5 h-5 text-cyan-500 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", {
+									className: "text-base text-slate-600",
+									children: d
+								})]
+							}) }, d))
+						})]
+					})
+				}, "deliverables");
+				const faqBlock = /* @__PURE__ */ jsx("section", {
+					className: "py-16 sm:py-24 bg-white",
+					"data-testid": "service-faq",
+					children: /* @__PURE__ */ jsxs("div", {
+						className: "max-w-3xl mx-auto px-5 sm:px-8",
+						children: [/* @__PURE__ */ jsxs(Reveal, { children: [/* @__PURE__ */ jsx("span", {
+							className: "text-xs tracking-[0.25em] uppercase font-bold text-blue-600",
+							children: "FAQ"
+						}), /* @__PURE__ */ jsxs("h2", {
+							className: "font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1739] mt-4",
+							children: ["Common questions about ", service.short.toLowerCase()]
+						})] }), /* @__PURE__ */ jsx(Reveal, {
+							delay: .1,
+							children: /* @__PURE__ */ jsx(Accordion, {
+								type: "single",
+								collapsible: true,
+								className: "mt-10",
+								"data-testid": "service-faq-accordion",
+								children: service.faq.map((f, i) => /* @__PURE__ */ jsxs(AccordionItem, {
+									value: `faq-${i}`,
+									children: [/* @__PURE__ */ jsx(AccordionTrigger, {
+										className: "text-left font-heading font-semibold text-[#0B1739]",
+										children: f.q
+									}), /* @__PURE__ */ jsx(AccordionContent, {
+										className: "text-slate-500 leading-relaxed",
+										children: f.a
+									})]
+								}, i))
+							})
+						})]
+					})
+				}, "faq");
+				if (slug === "blockchain-development") return /* @__PURE__ */ jsxs(Fragment, { children: [
+					deliverablesBlock,
+					ctaBlock,
+					sectionsBlock,
+					faqBlock
+				] });
+				if (slug === "ecommerce-development") return /* @__PURE__ */ jsxs(Fragment, { children: [
+					sectionsBlock,
+					/* @__PURE__ */ jsx(OwnBrands, {}),
+					deliverablesBlock,
+					faqBlock,
+					ctaBlock
+				] });
+				if (slug === "blockchain-development") return /* @__PURE__ */ jsxs(Fragment, { children: [
+					deliverablesBlock,
+					ctaBlock,
+					sectionsBlock,
+					faqBlock
+				] });
+				return /* @__PURE__ */ jsxs(Fragment, { children: [
+					sectionsBlock,
+					deliverablesBlock,
+					faqBlock,
+					ctaBlock
+				] });
+			})()
 		]
 	});
 }

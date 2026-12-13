@@ -17,6 +17,7 @@ import {
 import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
 import EnquiryForm from "../components/EnquiryForm";
+import OwnBrands from "../components/OwnBrands";
 import { Button } from "../components/ui/button";
 import {
   Accordion,
@@ -107,7 +108,7 @@ function HeroVisual() {
   );
 }
 
-const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing" };
+const SLUG_FOR = { web: "web-development", ai: "ai-development", blockchain: "blockchain-development", seo: "seo", ppc: "ppc", smm: "social-media-marketing", ecommerce: "ecommerce-development" };
 
 export default function Home() {
   const [ai, chain, ...others] = [
@@ -273,6 +274,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <OwnBrands />
 
       {/* WHY US */}
       <section className="relative py-20 sm:py-28 bg-ink overflow-hidden" data-testid="why-section">

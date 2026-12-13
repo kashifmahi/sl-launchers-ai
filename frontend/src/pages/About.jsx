@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
 import PageHero from "../components/PageHero";
+import OwnBrands from "../components/OwnBrands";
 import { Button } from "../components/ui/button";
 import { CONTACT } from "../data/content";
 
@@ -70,6 +71,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      <OwnBrands compact />
     </div>
   );
 }

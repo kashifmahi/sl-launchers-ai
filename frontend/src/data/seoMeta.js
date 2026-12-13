@@ -76,6 +76,10 @@ export const SEO = {
     title: "PPC & Paid Advertising | SL Launchers",
     description: "Google Ads, Meta ads and retargeting funnels that reduce acquisition costs and scale revenue predictably.",
   },
+  "/services/ecommerce-development": {
+    title: "E-commerce Development & Amazon Services | SL Launchers",
+    description: "Amazon VA services, product hunting, Shopify and WooCommerce store builds, custom stores and B2B e-commerce — built and run by a team that runs its own brands.",
+  },
   "/services/social-media-marketing": {
     title: "Social Media Marketing | SL Launchers",
     description: "Content strategy, social media management and AI-enhanced creative that turn followers into customers.",

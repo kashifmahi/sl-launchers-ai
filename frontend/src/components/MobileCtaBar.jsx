@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Phone, CalendarCheck, X } from "lucide-react";
 import { CONTACT } from "../data/content";
+import { trackPhoneClick } from "../lib/googleAds";
 
 // Sticky bottom bar shown on mobile after the user scrolls past the hero.
 // Keeps the primary conversion action one tap away on long pages.
@@ -29,6 +30,7 @@ export default function MobileCtaBar() {
         <a
           href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
           aria-label="Call us"
+          onClick={trackPhoneClick}
           className="w-11 h-11 shrink-0 rounded-xl bg-blue-600 text-white flex items-center justify-center"
           data-testid="mobile-cta-call"
         >
