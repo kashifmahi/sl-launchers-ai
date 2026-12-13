@@ -40,7 +40,9 @@ export default function Navbar() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center shrink-0" data-testid="logo-link" aria-label="SL Launchers home">
           <img
-            src="/sl-logo-t.png"
+            src="/sl-logo-t-mobile.png"
+            srcSet="/sl-logo-t-mobile.png 600w, /sl-logo-t.webp 1974w"
+            sizes="(max-width: 640px) 600px, 1974px"
             alt="SL Launchers"
             className="h-10 sm:h-12 w-auto" width="1974" height="655"
           />

@@ -625,7 +625,9 @@ function Navbar() {
 					"data-testid": "logo-link",
 					"aria-label": "SL Launchers home",
 					children: /* @__PURE__ */ jsx("img", {
-						src: "/sl-logo-t.png",
+						src: "/sl-logo-t-mobile.png",
+						srcSet: "/sl-logo-t-mobile.png 600w, /sl-logo-t.webp 1974w",
+						sizes: "(max-width: 640px) 600px, 1974px",
 						alt: "SL Launchers",
 						className: "h-10 sm:h-12 w-auto",
 						width: "1974",
@@ -1091,11 +1093,14 @@ function Footer() {
 					"data-testid": "footer-logo",
 					"aria-label": "SL Launchers home",
 					children: /* @__PURE__ */ jsx("img", {
-						src: "/sl-logo-t.png",
+						src: "/sl-logo-t-mobile.png",
+						srcSet: "/sl-logo-t-mobile.png 600w, /sl-logo-t.png 1974w",
+						sizes: "(max-width: 640px) 220px, 300px",
 						alt: "SL Launchers",
+						loading: "lazy",
 						className: "h-14 w-auto",
-						width: "1974",
-						height: "655"
+						width: "600",
+						height: "199"
 					})
 				}), /* @__PURE__ */ jsx("p", {
 					className: "text-sm text-slate-400 mt-5 leading-relaxed",
@@ -1222,7 +1227,7 @@ function Footer() {
 // src/components/FloatingActions.jsx
 function FloatingActions() {
 	return /* @__PURE__ */ jsxs("div", {
-		className: "fixed bottom-4 right-4 z-40 flex flex-col gap-3",
+		className: "fixed bottom-20 md:bottom-4 right-4 z-40 flex flex-col gap-3",
 		"data-testid": "floating-actions",
 		children: [/* @__PURE__ */ jsx("a", {
 			href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi SL Launchers, I'd like to discuss a project.")}`,
@@ -1239,6 +1244,49 @@ function FloatingActions() {
 			"data-testid": "floating-call-button",
 			children: /* @__PURE__ */ jsx(Phone, { className: "w-5 h-5" })
 		})]
+	});
+}
+// src/components/MobileCtaBar.jsx
+function MobileCtaBar() {
+	const [visible, setVisible] = useState(false);
+	const [dismissed, setDismissed] = useState(false);
+	const { pathname } = useLocation();
+	useEffect(() => {
+		setDismissed(false);
+		const onScroll = () => setVisible(window.scrollY > 500);
+		window.addEventListener("scroll", onScroll, { passive: true });
+		onScroll();
+		return () => window.removeEventListener("scroll", onScroll);
+	}, [pathname]);
+	if (dismissed || pathname === "/contact" || pathname === "/book") return null;
+	return /* @__PURE__ */ jsx("div", {
+		className: `fixed inset-x-0 bottom-0 z-40 md:hidden transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-full"}`,
+		"data-testid": "mobile-cta-bar",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-3 mb-3 rounded-2xl bg-[#0B1739]/95 backdrop-blur-md border border-white/10 shadow-2xl shadow-black/40 p-2.5 flex items-center gap-2",
+			children: [
+				/* @__PURE__ */ jsx("a", {
+					href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
+					"aria-label": "Call us",
+					className: "w-11 h-11 shrink-0 rounded-xl bg-blue-600 text-white flex items-center justify-center",
+					"data-testid": "mobile-cta-call",
+					children: /* @__PURE__ */ jsx(Phone, { className: "w-5 h-5" })
+				}),
+				/* @__PURE__ */ jsxs(Link, {
+					to: "/book",
+					className: "flex-1 h-11 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-semibold flex items-center justify-center gap-2",
+					"data-testid": "mobile-cta-book",
+					children: [/* @__PURE__ */ jsx(CalendarCheck, { className: "w-5 h-5" }), "Book a Free Call"]
+				}),
+				/* @__PURE__ */ jsx("button", {
+					onClick: () => setDismissed(true),
+					"aria-label": "Dismiss",
+					className: "w-11 h-11 shrink-0 rounded-xl text-slate-400 hover:text-white flex items-center justify-center",
+					"data-testid": "mobile-cta-dismiss",
+					children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
+				})
+			]
+		})
 	});
 }
 // src/components/Reveal.jsx
@@ -3816,6 +3864,7 @@ function App() {
 			] }) }),
 			/* @__PURE__ */ jsx(Footer, {}),
 			/* @__PURE__ */ jsx(FloatingActions, {}),
+			/* @__PURE__ */ jsx(MobileCtaBar, {}),
 			/* @__PURE__ */ jsx(Toaster$1, {
 				position: "top-center",
 				richColors: true

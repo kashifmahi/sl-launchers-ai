@@ -12,9 +12,12 @@ export default function Footer() {
         <div>
           <Link to="/" className="flex items-center" data-testid="footer-logo" aria-label="SL Launchers home">
             <img
-              src="/sl-logo-t.png"
+              src="/sl-logo-t-mobile.png"
+              srcSet="/sl-logo-t-mobile.png 600w, /sl-logo-t.png 1974w"
+              sizes="(max-width: 640px) 220px, 300px"
               alt="SL Launchers"
-              className="h-14 w-auto" width="1974" height="655"
+              loading="lazy"
+              className="h-14 w-auto" width="600" height="199"
             />
           </Link>
           <p className="text-sm text-slate-400 mt-5 leading-relaxed">

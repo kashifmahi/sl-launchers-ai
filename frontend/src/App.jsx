@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
+import MobileCtaBar from "@/components/MobileCtaBar";
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import Blog from "@/pages/Blog";
@@ -54,6 +55,7 @@ function App() {
       </main>
       <Footer />
       <FloatingActions />
+      <MobileCtaBar />
       <Toaster position="top-center" richColors />
     </div>
   );
