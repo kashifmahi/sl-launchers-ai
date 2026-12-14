@@ -9,7 +9,7 @@ import { reportConversion } from "../lib/googleAds";
 
 const API = `${import.meta.env.VITE_BACKEND_URL}/api`;
 
-const initial = { name: "", company: "", email: "", phone: "", service: "", message: "" };
+const initial = { name: "", company: "", email: "", phone: "", service: "", message: "", website: "" };
 
 export default function EnquiryForm({ defaultService = "" }) {
   const [form, setForm] = useState({ ...initial, service: defaultService });
@@ -57,6 +57,18 @@ export default function EnquiryForm({ defaultService = "" }) {
 
   return (
     <form onSubmit={submit} className="space-y-5" data-testid="enquiry-form" noValidate>
+      {/* Honeypot: hidden from humans, bots fill it and get rejected server-side */}
+      <input
+        type="text"
+        name="website"
+        value={form.website}
+        onChange={set("website")}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+        data-testid="enquiry-website-honeypot"
+      />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="enquiry-name" className="block text-sm font-medium text-[#0B1739] mb-1.5">Name *</label>

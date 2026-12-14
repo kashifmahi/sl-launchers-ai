@@ -17,6 +17,7 @@ import About from "@/pages/About";
 import Terms from "@/pages/Terms";
 import ServiceDetail from "@/pages/ServiceDetail";
 import NotFound from "@/pages/NotFound";
+import AdminLeads from "@/pages/AdminLeads";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -61,4 +62,26 @@ function App() {
   );
 }
 
-export default App;
+function AdminApp() {
+  return (
+    <div className="App">
+      <main>
+        <AdminLeads />
+      </main>
+      <Toaster position="top-center" richColors />
+    </div>
+  );
+}
+
+export default function Root() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) {
+    return (
+      <Routes>
+        <Route path="/admin/leads" element={<AdminApp />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    );
+  }
+  return <App />;
+}

@@ -2,8 +2,10 @@ import asyncio
 import hashlib
 import hmac
 import json
+import time
+from collections import defaultdict, deque
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query, Request, HTTPException
+from fastapi import FastAPI, APIRouter, Query, Request, HTTPException, Header
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -54,10 +56,36 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 
+def _require_admin(x_admin_token: Optional[str]) -> None:
+    """Gate for lead-data endpoints: 401 unless the X-Admin-Token header matches
+    the ADMIN_LEADS_TOKEN secret. Fail-closed when the secret is not configured."""
+    expected = os.environ.get("ADMIN_LEADS_TOKEN")
+    if not expected or not x_admin_token or not hmac.compare_digest(x_admin_token, expected):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+# Basic per-IP rate limit for public write endpoints (5 submissions / 10 min).
+_RATE_WINDOW_S = 600
+_RATE_MAX = 5
+_rate_hits: dict[str, deque] = defaultdict(deque)
+
+
+def _rate_limit(request: Request) -> None:
+    ip = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+    hits = _rate_hits[ip]
+    while hits and hits[0] < now - _RATE_WINDOW_S:
+        hits.popleft()
+    if len(hits) >= _RATE_MAX:
+        raise HTTPException(status_code=429, detail="Too many submissions. Please try again later or email us directly.")
+    hits.append(now)
+
+
 class EnquiryCreate(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     company: Optional[str] = Field(default=None, max_length=160)
     email: EmailStr
+    website: Optional[str] = Field(default=None, max_length=200)  # honeypot: humans never fill this
     phone: Optional[str] = Field(default=None, max_length=40)
     service: Optional[str] = Field(default=None, max_length=120)
     message: str = Field(min_length=10, max_length=4000)
@@ -94,8 +122,11 @@ async def root():
 
 
 @api_router.post("/enquiries", response_model=Enquiry)
-async def create_enquiry(input: EnquiryCreate):
-    obj = Enquiry(**input.model_dump())
+async def create_enquiry(input: EnquiryCreate, request: Request):
+    if input.website:  # honeypot filled = bot; pretend success, store nothing
+        raise HTTPException(status_code=400, detail="Invalid submission")
+    _rate_limit(request)
+    obj = Enquiry(**input.model_dump(exclude={"website"}))
     scoring, enrichment = await asyncio.gather(
         score_enquiry(obj.name, obj.email, obj.message, obj.company, obj.service),
         enrich_person(obj.email, obj.name, obj.company),
@@ -110,7 +141,8 @@ async def create_enquiry(input: EnquiryCreate):
 
 
 @api_router.get("/enquiries", response_model=List[Enquiry])
-async def list_enquiries(limit: int = Query(50, ge=1, le=200)):
+async def list_enquiries(request: Request, limit: int = Query(50, ge=1, le=200)):
+    _require_admin(request.headers.get("x-admin-token"))
     docs = await db.enquiries.find({}, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(limit)
     for d in docs:
         if isinstance(d['created_at'], str):
@@ -205,7 +237,8 @@ async def calendly_webhook(request: Request):
 
 
 @api_router.get("/calendly-events", response_model=List[CalendlyEvent])
-async def list_calendly_events(limit: int = Query(50, ge=1, le=200)):
+async def list_calendly_events(request: Request, limit: int = Query(50, ge=1, le=200)):
+    _require_admin(request.headers.get("x-admin-token"))
     docs = await db.calendly_events.find({}, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(limit)
     for d in docs:
         if isinstance(d['created_at'], str):
@@ -215,10 +248,15 @@ async def list_calendly_events(limit: int = Query(50, ge=1, le=200)):
 
 app.include_router(api_router)
 
+_DEFAULT_ORIGINS = "https://sllaunchers.com,https://www.sllaunchers.com"
+_origins = os.environ.get('CORS_ORIGINS') or _DEFAULT_ORIGINS
+if _origins.strip() == '*':
+    _origins = _DEFAULT_ORIGINS
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=[o.strip() for o in _origins.split(',') if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )

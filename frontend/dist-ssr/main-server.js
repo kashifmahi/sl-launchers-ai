@@ -1498,13 +1498,28 @@ function seoFor(path) {
 }
 // src/components/Seo.jsx
 var SITE = "https://sllaunchers.com";
-function Seo({ title, description, path = "/" }) {
+function Seo({ title, description, path = "/", noindex = false }) {
 	if (typeof window === "undefined") return null;
 	const meta = title && description ? {
 		title,
 		description
 	} : seoFor(path);
 	const url = `${SITE}${path}`;
+	if (noindex) return /* @__PURE__ */ jsxs(Helmet, {
+		prioritizeSeoTags: true,
+		children: [
+			/* @__PURE__ */ jsx("title", { children: meta.title }),
+			/* @__PURE__ */ jsx("meta", {
+				name: "description",
+				content: meta.description
+			}),
+			/* @__PURE__ */ jsx("meta", {
+				name: "robots",
+				content: "noindex, nofollow",
+				"data-rh": "true"
+			})
+		]
+	});
 	return /* @__PURE__ */ jsxs(Helmet, { children: [
 		/* @__PURE__ */ jsx("title", { children: meta.title }),
 		/* @__PURE__ */ jsx("meta", {
@@ -1557,14 +1572,15 @@ var Textarea = React$1.forwardRef(({ className, ...props }, ref) => {
 });
 Textarea.displayName = "Textarea";
 // src/components/EnquiryForm.jsx
-var API$1 = `https://sl-launchers-ai--5juga99h.preview.emergentagent.com/api`;
+var API$2 = `https://sl-launchers-ai--5juga99h.preview.emergentagent.com/api`;
 var initial = {
 	name: "",
 	company: "",
 	email: "",
 	phone: "",
 	service: "",
-	message: ""
+	message: "",
+	website: ""
 };
 function EnquiryForm({ defaultService = "" }) {
 	const [form, setForm] = useState({
@@ -1600,7 +1616,7 @@ function EnquiryForm({ defaultService = "" }) {
 		}
 		setSending(true);
 		try {
-			await axios.post(`${API$1}/enquiries`, form);
+			await axios.post(`${API$2}/enquiries`, form);
 			reportConversion("SUBMIT_LEAD_FORM");
 			toast.success("Inquiry sent. We'll get back to you within one business day.");
 			setForm({
@@ -1622,6 +1638,23 @@ function EnquiryForm({ defaultService = "" }) {
 		"data-testid": "enquiry-form",
 		noValidate: true,
 		children: [
+			/* @__PURE__ */ jsx("input", {
+				type: "text",
+				name: "website",
+				value: form.website,
+				onChange: set("website"),
+				tabIndex: -1,
+				autoComplete: "off",
+				"aria-hidden": "true",
+				style: {
+					position: "absolute",
+					left: "-9999px",
+					width: 1,
+					height: 1,
+					opacity: 0
+				},
+				"data-testid": "enquiry-website-honeypot"
+			}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "grid grid-cols-1 sm:grid-cols-2 gap-5",
 				children: [
@@ -2917,7 +2950,7 @@ function Services() {
 	});
 }
 // src/pages/Blog.jsx
-var API = `https://sl-launchers-ai--5juga99h.preview.emergentagent.com/api`;
+var API$1 = `https://sl-launchers-ai--5juga99h.preview.emergentagent.com/api`;
 function Blog() {
 	const [email, setEmail] = useState("");
 	const [sending, setSending] = useState(false);
@@ -2931,7 +2964,7 @@ function Blog() {
 		}
 		setSending(true);
 		try {
-			await axios.post(`${API}/newsletter`, { email });
+			await axios.post(`${API$1}/newsletter`, { email });
 			reportConversion("SIGNUP");
 			toast.success("You're subscribed. Welcome aboard.");
 			setEmail("");
@@ -4010,6 +4043,195 @@ function NotFound() {
 		})]
 	});
 }
+// src/pages/AdminLeads.jsx
+var API = `https://sl-launchers-ai--5juga99h.preview.emergentagent.com/api`;
+function fmt(iso) {
+	if (!iso) return "—";
+	const d = new Date(iso);
+	return isNaN(d) ? iso : d.toLocaleString(void 0, {
+		dateStyle: "medium",
+		timeStyle: "short"
+	});
+}
+function AdminLeads() {
+	const [token, setToken] = useState(sessionStorage.getItem("admin_token") || "");
+	const [authed, setAuthed] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [enquiries, setEnquiries] = useState([]);
+	const [bookings, setBookings] = useState([]);
+	const load = async (t) => {
+		setLoading(true);
+		try {
+			const headers = { "X-Admin-Token": t };
+			const [enq, bk] = await Promise.all([axios.get(`${API}/enquiries?limit=200`, { headers }), axios.get(`${API}/calendly-events?limit=200`, { headers })]);
+			setEnquiries(enq.data);
+			setBookings(bk.data.filter((b) => b.event === "invitee.created"));
+			sessionStorage.setItem("admin_token", t);
+			setAuthed(true);
+		} catch {
+			sessionStorage.removeItem("admin_token");
+			setAuthed(false);
+			toast.error("Wrong password, or the leads password is not set on the server yet.");
+		} finally {
+			setLoading(false);
+		}
+	};
+	const submit = (e) => {
+		e.preventDefault();
+		if (token.trim()) load(token.trim());
+	};
+	return /* @__PURE__ */ jsxs("div", {
+		className: "min-h-screen bg-[#F5F8FF] py-16 px-5",
+		"data-testid": "admin-leads-page",
+		children: [/* @__PURE__ */ jsx(Seo, {
+			title: "Leads — SL Launchers",
+			description: "Private leads view",
+			noindex: true
+		}), /* @__PURE__ */ jsxs("div", {
+			className: "max-w-4xl mx-auto",
+			children: [
+				/* @__PURE__ */ jsx("h1", {
+					className: "font-heading text-3xl font-bold text-[#0B1739]",
+					children: "Leads"
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "text-sm text-slate-500 mt-1 mb-8",
+					children: "Private. Not linked anywhere public."
+				}),
+				!authed ? /* @__PURE__ */ jsxs("form", {
+					onSubmit: submit,
+					className: "max-w-sm rounded-2xl bg-white border border-slate-200 p-6 space-y-4",
+					"data-testid": "admin-login-form",
+					children: [
+						/* @__PURE__ */ jsx("label", {
+							htmlFor: "admin-token",
+							className: "block text-sm font-medium text-[#0B1739]",
+							children: "Password"
+						}),
+						/* @__PURE__ */ jsx(Input, {
+							id: "admin-token",
+							type: "password",
+							value: token,
+							onChange: (e) => setToken(e.target.value),
+							placeholder: "Leads password",
+							"data-testid": "admin-token-input"
+						}),
+						/* @__PURE__ */ jsx(Button, {
+							type: "submit",
+							disabled: loading,
+							className: "w-full h-11 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold",
+							"data-testid": "admin-login-button",
+							children: loading ? "Checking…" : "View leads"
+						})
+					]
+				}) : /* @__PURE__ */ jsxs("div", {
+					className: "space-y-10",
+					children: [/* @__PURE__ */ jsxs("section", {
+						"data-testid": "admin-enquiries",
+						children: [/* @__PURE__ */ jsxs("h2", {
+							className: "font-heading text-xl font-bold text-[#0B1739] mb-3",
+							children: [
+								"Enquiries (",
+								enquiries.length,
+								")"
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "space-y-3",
+							children: [enquiries.length === 0 && /* @__PURE__ */ jsx("p", {
+								className: "text-sm text-slate-500",
+								children: "No enquiries yet."
+							}), enquiries.map((q) => /* @__PURE__ */ jsxs("div", {
+								className: "rounded-xl bg-white border border-slate-200 p-4",
+								"data-testid": `enquiry-row-${q.id}`,
+								children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex flex-wrap items-baseline gap-x-3 gap-y-1",
+										children: [
+											/* @__PURE__ */ jsx("span", {
+												className: "font-semibold text-[#0B1739]",
+												children: q.name
+											}),
+											/* @__PURE__ */ jsx("a", {
+												className: "text-sm text-blue-600",
+												href: `mailto:${q.email}`,
+												children: q.email
+											}),
+											q.phone && /* @__PURE__ */ jsx("a", {
+												className: "text-sm text-slate-600",
+												href: `tel:${q.phone}`,
+												children: q.phone
+											}),
+											q.company && /* @__PURE__ */ jsx("span", {
+												className: "text-sm text-slate-500",
+												children: q.company
+											}),
+											q.scoring?.lead_tier && /* @__PURE__ */ jsx("span", {
+												className: "text-xs font-semibold px-2 py-0.5 rounded-full bg-[#0B1739] text-white",
+												children: q.scoring.lead_tier
+											}),
+											/* @__PURE__ */ jsx("span", {
+												className: "ml-auto text-xs text-slate-400",
+												children: fmt(q.created_at)
+											})
+										]
+									}),
+									q.service && /* @__PURE__ */ jsxs("p", {
+										className: "text-xs text-slate-500 mt-1",
+										children: ["Service: ", q.service]
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "text-sm text-slate-700 mt-2 whitespace-pre-wrap",
+										children: q.message
+									})
+								]
+							}, q.id))]
+						})]
+					}), /* @__PURE__ */ jsxs("section", {
+						"data-testid": "admin-bookings",
+						children: [/* @__PURE__ */ jsxs("h2", {
+							className: "font-heading text-xl font-bold text-[#0B1739] mb-3",
+							children: [
+								"Bookings (",
+								bookings.length,
+								")"
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "space-y-3",
+							children: [bookings.length === 0 && /* @__PURE__ */ jsx("p", {
+								className: "text-sm text-slate-500",
+								children: "No confirmed bookings yet."
+							}), bookings.map((b) => /* @__PURE__ */ jsxs("div", {
+								className: "rounded-xl bg-white border border-slate-200 p-4",
+								"data-testid": `booking-row-${b.id}`,
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex flex-wrap items-baseline gap-x-3 gap-y-1",
+									children: [
+										/* @__PURE__ */ jsx("span", {
+											className: "font-semibold text-[#0B1739]",
+											children: b.invitee_name || "—"
+										}),
+										b.invitee_email && /* @__PURE__ */ jsx("a", {
+											className: "text-sm text-blue-600",
+											href: `mailto:${b.invitee_email}`,
+											children: b.invitee_email
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: "ml-auto text-xs text-slate-400",
+											children: fmt(b.event_start)
+										})
+									]
+								}), b.meeting_url && /* @__PURE__ */ jsx("p", {
+									className: "text-sm text-slate-600 mt-1 break-all",
+									children: b.meeting_url
+								})]
+							}, b.id))]
+						})]
+					})]
+				})
+			]
+		})]
+	});
+}
 // src/App.jsx
 function ScrollToTop() {
 	const { pathname, hash } = useLocation();
@@ -4090,6 +4312,26 @@ function App() {
 		]
 	});
 }
+function AdminApp() {
+	return /* @__PURE__ */ jsxs("div", {
+		className: "App",
+		children: [/* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(AdminLeads, {}) }), /* @__PURE__ */ jsx(Toaster$1, {
+			position: "top-center",
+			richColors: true
+		})]
+	});
+}
+function Root() {
+	const { pathname } = useLocation();
+	if (pathname.startsWith("/admin")) return /* @__PURE__ */ jsxs(Routes, { children: [/* @__PURE__ */ jsx(Route, {
+		path: "/admin/leads",
+		element: /* @__PURE__ */ jsx(AdminApp, {})
+	}), /* @__PURE__ */ jsx(Route, {
+		path: "*",
+		element: /* @__PURE__ */ jsx(NotFound, {})
+	})] });
+	return /* @__PURE__ */ jsx(App, {});
+}
 // src/main-server.jsx
 function render(url) {
 	const queryClient = new QueryClient({ defaultOptions: { queries: {
@@ -4104,7 +4346,7 @@ function render(url) {
 				context: helmetContext,
 				children: /* @__PURE__ */ jsx(StaticRouter, {
 					location: url,
-					children: /* @__PURE__ */ jsx(App, {})
+					children: /* @__PURE__ */ jsx(Root, {})
 				})
 			})
 		}) })),

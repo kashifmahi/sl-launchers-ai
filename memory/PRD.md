@@ -66,3 +66,11 @@
 - P1: Real testimonials/stats/client logos from user (still placeholders).
 - P2: Apollo paid plan to enable lead enrichment (currently degrades to apollo_free_plan marker).
 - P2: Case studies page; true HTTP 404 at hosting layer.
+
+- 2026-12-14: Security lockdown (preview only — needs republish to take effect live).
+  1. GET /api/enquiries and GET /api/calendly-events now require X-Admin-Token header matching the ADMIN_LEADS_TOKEN secret (set via Secrets card, both slots); 401 without it. Public POST /api/enquiries, POST /api/newsletter and Calendly webhook unchanged.
+  2. CORS allow_origins restricted to https://sllaunchers.com + https://www.sllaunchers.com (no more '*').
+  3. Rate limit: 5 enquiry submissions per IP per 10 min (429 beyond). Honeypot field "website" on the enquiry form — filled = bot, rejected with 400, nothing stored.
+  4. New private /admin/leads page (password = ADMIN_LEADS_TOKEN, kept in sessionStorage): lists enquiries + confirmed bookings newest first; not linked in nav, excluded from sitemap, Disallow: /admin in robots.txt, noindex meta after hydration.
+  5. Tests: /app/backend/tests/test_security_lockdown.py — 8 passing (401 without token, 200 with token, public POST still 200).
+  6. TRUE LIVE counts since 10 Dec (deployer RCA on production DB): 2 enquiries total / 1 test / 1 real; 1 calendly event / 1 test / 0 real bookings. The earlier "4 real" figure was counted from the PREVIEW database.
